@@ -49,6 +49,13 @@ public class JudgeTests(Browser browser) : IClassFixture<Browser>
     }
 
     [Fact]
+    public async Task Refuses_a_fix_that_makes_text_invisible()
+    {
+        var faint = Before.Replace("<p>", "<p style=\"color:#ccc\">");
+        Assert.Contains(await TryAsync("color:#ccc", "color:#fff", faint, "color-contrast"), r => r.Contains("same color"));
+    }
+
+    [Fact]
     public async Task Notices_when_a_fix_hides_something()
     {
         var before = await browser.Checker.CheckAsync("<img src=\"a.png\">");

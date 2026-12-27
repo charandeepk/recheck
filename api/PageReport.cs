@@ -14,6 +14,9 @@ public record Facts
     public int Scripts { get; init; }
     public int Hidden { get; init; }
     public int OutsideStyles { get; init; }
+
+    /// <summary>Text whose contrast can't be measured. axe puts invisible text here, not with the problems.</summary>
+    public int UnsureContrast { get; init; }
 }
 
 /// <param name="Outline">The page as Chromium describes it to a screen reader.</param>

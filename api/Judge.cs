@@ -30,6 +30,7 @@ public static class Judge
         if (lost.Length > 0) reasons.Add($"Text went missing from the page: {string.Join(' ', lost.Take(12))}");
         if (after.Facts.Controls < before.Facts.Controls) reasons.Add("A link, button or field was removed or hidden from screen readers.");
         if (after.Facts.Images < before.Facts.Images) reasons.Add("An image was removed.");
+        if (after.Facts.UnsureContrast > before.Facts.UnsureContrast) reasons.Add("Some text can't be told apart from its background any more. It may be the same color.");
         if (after.Facts.Scripts > before.Facts.Scripts) reasons.Add("It added a script or an embedded page, which a fix isn't allowed to do.");
         return [.. reasons];
     }

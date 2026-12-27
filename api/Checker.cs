@@ -30,16 +30,17 @@ public sealed class Checker(IConfiguration config, IMemoryCache cache, IServiceP
     // Only what Recheck uses comes back, which matters on a host with little memory.
     const string RunAxe = """
         async () => {
-          const { violations } = await axe.run(document, {
-            runOnly: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'], resultTypes: ['violations'], iframes: false,
+          const { violations, incomplete } = await axe.run(document, {
+            runOnly: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'], resultTypes: ['violations', 'incomplete'], iframes: false,
           });
-          return violations.map(v => ({
+          const unsure = incomplete.find(i => i.id === 'color-contrast')?.nodes.length ?? 0;
+          return { unsure, issues: violations.map(v => ({
             rule: v.id, help: v.help, impact: v.impact ?? 'minor', wcag: v.tags,
             elements: v.nodes.map(n => ({
               selector: n.target.join(' '), html: n.html,
               problem: [...new Set([...n.all, ...n.none, ...n.any].map(c => c.message))].join('; '),
             })),
-          }));
+          })) };
         }
         """;
 
@@ -95,8 +96,8 @@ public sealed class Checker(IConfiguration config, IMemoryCache cache, IServiceP
             var outline = await page.Locator("body").AriaSnapshotAsync();
             var facts = await page.EvaluateAsync<Facts>(CollectFacts);
             await page.EvaluateAsync(Axe);
-            var issues = await page.EvaluateAsync<JsonElement>(RunAxe);
-            return new([.. issues.Deserialize<Issue[]>(JsonSerializerOptions.Web)!.Select(i => i with { Wcag = Criteria(i.Wcag) })], outline, facts);
+            var found = (await page.EvaluateAsync<JsonElement>(RunAxe)).Deserialize<Found>(JsonSerializerOptions.Web)!;
+            return new([.. found.Issues.Select(i => i with { Wcag = Criteria(i.Wcag) })], outline, facts with { UnsureContrast = found.Unsure });
         }
         finally { turn.Release(); }
     }
@@ -112,6 +113,8 @@ public sealed class Checker(IConfiguration config, IMemoryCache cache, IServiceP
             Proxy = new() { Server = "http://127.0.0.1:9", Bypass = "<-loopback>" }, // nothing listens there, so even early connections go nowhere
         });
     }
+
+    record Found(int Unsure, Issue[] Issues);
 
     /// <summary>Turns axe's tags, such as wcag143, into the numbers people know, such as 1.4.3.</summary>
     static string[] Criteria(string[] tags) =>

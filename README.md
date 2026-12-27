@@ -7,7 +7,7 @@ Recheck finds what blocks disabled people on a web page, asks an AI for a fix, a
 1. **Open.** `Outside` fetches the page from its address, or you paste its HTML.
 2. **Check.** `Checker` opens the copy in Chromium and tests it with axe-core for WCAG 2.2 A and AA. It also saves the outline a screen reader would get.
 3. **Suggest.** `Fixer` sends the model one problem and the source around it, up to five places at a time. The model answers with small find-and-replace edits, so the rest of your code stays as you wrote it.
-4. **Judge.** The changed page is checked again, and `Judge` compares the two. It refuses a fix if the problem is still there, a new problem appeared, or any text, control or image went missing. No AI is involved in this step.
+4. **Judge.** The changed page is checked again, and `Judge` compares the two. It refuses a fix if the problem is still there, a new problem appeared, text became the same color as its background, or any text, control or image went missing. No AI is involved in this step.
 5. **Try again.** The reasons go back to the model, up to three tries.
 6. **Approve.** A person sees the code change and what a screen reader now gets, then approves it, skips it or asks for something different.
 
@@ -58,7 +58,7 @@ Results with Qwen3.5 9B (4-bit), a small open model run on a 4-core computer wit
 
 The first try alone would have left 9 problems broken or broken something new. Every page, answer and refusal is in `evals/results`.
 
-The pages are small and made up, so real sites will be harder. Finished pages are skipped, so delete a model's folder in `evals/results` to run it again.
+The pages are small and made up, so real sites will be harder. On pages over 8,000 characters the model sees only the parts with the problem, and may fix some of the places at a time. That path is tested but not scored yet. Finished pages are skipped, so delete a model's folder in `evals/results` to run it again.
 
 ## Safety
 
