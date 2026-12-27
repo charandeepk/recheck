@@ -29,7 +29,11 @@ public static class PageSource
             if (text.Length + end - start > WholePage) break;
             text.Append("\nPart of the source:\n").Append(html, start, end - start).Append('\n');
         }
-        return text.Append("\nStyle sheets in other files can't be changed. To change how things look, add one short style block: find \"</head>\" and replace it with \"<style>.their-class { color: #333 }</style></head>\". Use the classes in the source, and the background each one sits on.").ToString();
+        return text.Append("""
+
+            On this page, an edit changes every copy of the text it finds, so for repeated items send one short edit for all of them. "Find" may appear more than once.
+            Style sheets in other files can't be changed. To change how something looks, edit its own style attribute.
+            """).ToString();
     }
 
     /// <summary>Finds where each element starts in the source as it was written, not as a browser would rewrite it.</summary>

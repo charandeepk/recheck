@@ -20,5 +20,11 @@ public class EditTests
         Assert.Contains(reason, Edit.Apply("<b></b><b></b>", [new(find, "x")]).Error);
 
     [Fact]
+    public void Changes_every_copy_when_asked() => Assert.Equal(("ccx", null), Edit.Apply("bbx", [new("b", "c")], copies: true));
+
+    [Fact]
+    public void Forgives_wrong_spaces_at_the_edges() => Assert.Equal(("  <i>b</i>\n", null), Edit.Apply("  <i>a</i>\n", [new("    <i>a</i>", "    <i>b</i>")]));
+
+    [Fact]
     public void Refuses_an_empty_fix() => Assert.NotNull(Edit.Apply("<p>", []).Error);
 }

@@ -57,12 +57,18 @@ public class Fixer(IChatClient model, IChecker checker)
 
     async Task<Attempt> TryAsync(int number, string html, string? address, Issue issue, PageReport before, List<ChatMessage> chat, CancellationToken stop)
     {
-        var reply = await model.GetResponseAsync<Suggestion>(chat, new ChatOptions { Temperature = number == 1 ? 0 : 0.6f, MaxOutputTokens = 3000 }, cancellationToken: stop);
+        var options = new ChatOptions
+        {
+            Temperature = number == 1 ? 0 : 0.6f,
+            MaxOutputTokens = 3000,
+            AdditionalProperties = new() { ["strict"] = true }, // the host then can't return any other shape
+        };
+        var reply = await model.GetResponseAsync<Suggestion>(chat, options, cancellationToken: stop);
         chat.AddMessages(reply);
         if (!TryRead(reply, out var fix))
             return new(number, "", [], false, ["The reply wasn't in the expected form."], null, null);
 
-        var (changed, error) = Edit.Apply(html, fix.Edits);
+        var (changed, error) = Edit.Apply(html, fix.Edits, copies: !PageSource.FitsWhole(html));
         if (error is not null) return new(number, fix.Explanation, fix.Edits, false, [error], null, null);
 
         var after = await checker.CheckAsync(changed, address, stop);

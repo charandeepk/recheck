@@ -37,7 +37,8 @@ export const current = (review: Review, issue: Report['issues'][number]) =>
 /** The page as it would be with the selected fix, or null if there is none or it no longer fits. */
 export function proposed(review: Review): string | null {
   const last = review.suggestions[review.selected]?.attempts.at(-1);
-  return last?.passed ? applyEdits(review.html, last.edits) : null;
+  if (!last?.passed) return null;
+  return review.live ? last.html : applyEdits(review.html, last.edits);
 }
 
 export function reduce(review: Review | null, action: Action): Review | null {
