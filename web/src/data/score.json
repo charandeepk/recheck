@@ -1,0 +1,12 @@
+{
+  "model": "qwen3.5-9b",
+  "date": "2026-12-27",
+  "pages": 10,
+  "problems": 42,
+  "firstTry": 33,
+  "fixedInTheEnd": 42,
+  "makesSense": 41,
+  "refusedAttempts": 13,
+  "cleanPages": 10,
+  "medianSeconds": 56.0698353
+}

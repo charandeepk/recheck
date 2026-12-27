@@ -1,0 +1,64 @@
+{
+  "clinic-booking": {
+    "label": [{"role": "textbox", "name": "name"}, {"role": "textbox", "name": "phone"}],
+    "select-name": [{"role": "combobox", "name": "clinic"}],
+    "color-contrast": []
+  },
+  "shoe-shop": {
+    "button-name": [{"role": "button", "name": "cart|basket|bag"}],
+    "image-alt": [{"role": "img", "name": "ridge runner|red.*shoe|shoe.*red"}],
+    "link-name": [{"role": "link", "name": "ridge runner"}],
+    "color-contrast": []
+  },
+  "newsletter": {
+    "document-title": [{"css": "title", "name": "garden"}],
+    "html-has-lang": [{"css": "html", "name": "^en"}],
+    "label": [{"role": "textbox", "name": "e-?mail"}],
+    "button-name": [{"role": "button", "name": "subscribe|sign ?up|join|send|submit"}],
+    "color-contrast": []
+  },
+  "museum-hours": {
+    "image-alt": [{"role": "img", "name": "entrance|steps|museum"}],
+    "list": [{"role": "listitem", "name": "", "count": 3}],
+    "frame-title": [{"css": "iframe", "name": "map"}],
+    "meta-viewport": [],
+    "color-contrast": []
+  },
+  "admin-table": {
+    "button-name": [{"role": "button", "name": "edit", "count": 2}, {"role": "button", "name": "delete|remove", "count": 2}],
+    "select-name": [{"role": "combobox", "name": "per page|orders|show|number"}],
+    "color-contrast": []
+  },
+  "recipe": {
+    "image-alt": [{"role": "img", "name": "soup|lentil"}],
+    "definition-list": [{"css": "dt", "name": "energy"}],
+    "link-name": [{"role": "link", "name": "store|storing|keep|leftover"}],
+    "color-contrast": []
+  },
+  "settings-panel": {
+    "aria-toggle-field-name": [{"role": "switch", "name": "email|comments"}, {"role": "switch", "name": "text|sign-in"}],
+    "aria-required-attr": [{"role": "switch", "name": "", "count": 2}],
+    "aria-progressbar-name": [{"role": "progressbar", "name": "storage"}],
+    "aria-hidden-focus": [{"role": "button", "name": "close"}],
+    "color-contrast": []
+  },
+  "team-page": {
+    "image-alt": [{"role": "img", "name": "amara|nwosu"}, {"role": "img", "name": "tomas|lind"}, {"role": "link", "name": "linkedin"}],
+    "link-name": [{"role": "link", "name": "linkedin"}],
+    "html-lang-valid": [{"css": "html", "name": "^en(-|$)"}],
+    "color-contrast": []
+  },
+  "event-search": {
+    "label": [{"role": "searchbox", "name": "search|event"}, {"css": "input[name=from]", "name": "from|start"}, {"css": "input[name=to]", "name": "\\bto\\b|end|until"}],
+    "image-alt": [{"role": "button", "name": "search|find"}],
+    "button-name": [{"role": "button", "name": "search|find"}],
+    "aria-required-children": [{"role": "listitem", "name": "", "count": 2}],
+    "color-contrast": []
+  },
+  "bank-login": {
+    "label": [{"role": "textbox", "name": "customer number"}, {"css": "input[name=password]", "name": "password"}],
+    "aria-valid-attr-value": [{"role": "textbox", "name": ""}],
+    "aria-required-attr": [{"role": "checkbox", "name": "remember"}],
+    "color-contrast": []
+  }
+}

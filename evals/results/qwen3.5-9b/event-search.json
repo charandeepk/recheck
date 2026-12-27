@@ -1,0 +1,382 @@
+{
+  "page": "event-search",
+  "date": "2026-12-27",
+  "started": 5,
+  "left": 0,
+  "scores": [
+    {
+      "rule": "aria-required-children",
+      "passed": true,
+      "seconds": 52.4937055,
+      "attempts": [
+        {
+          "number": 1,
+          "explanation": "The <div> with role='list' must contain children with role='listitem'. I changed the inner <div> elements to <li> elements, which are the semantic HTML equivalent of listitems and automatically satisfy the ARIA requirement without needing explicit role attributes.",
+          "edits": [
+            {
+              "find": "<div role=\"list\"><div>Harbour jazz night, 12 June</div><div>Kite day, 14 June</div></div>",
+              "replace": "<ul role=\"list\"><li>Harbour jazz night, 12 June</li><li>Kite day, 14 June</li></ul>"
+            }
+          ],
+          "hidesMore": false,
+          "refused": [],
+          "html": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Find an event</title>\n<style>\nbody { font: 16px/1.5 system-ui, sans-serif; margin: 24px; color: #222; background: #fff }\n.chip { background: #e8f0fe; color: #9db9ea; padding: 4px 10px; border: 0 }\n</style>\n</head>\n<body>\n<h1>Find an event</h1>\n<form role=\"search\">\n  <input type=\"search\" name=\"q\">\n  <button><img src=\"/icons/magnifier.png\" width=\"16\" height=\"16\"></button>\n</form>\n<p>From <input type=\"date\" name=\"from\"> to <input type=\"date\" name=\"to\"></p>\n<button class=\"chip\">Music</button> <button class=\"chip\">Family</button>\n<ul role=\"list\"><li>Harbour jazz night, 12 June</li><li>Kite day, 14 June</li></ul>\n</body>\n</html>\n",
+          "report": {
+            "issues": [
+              {
+                "rule": "button-name",
+                "help": "Buttons must have discernible text",
+                "impact": "critical",
+                "wcag": [
+                  "4.1.2"
+                ],
+                "elements": [
+                  {
+                    "selector": "form > button",
+                    "html": "<button><img src=\"/icons/magnifier.png\" width=\"16\" height=\"16\"></button>",
+                    "problem": "Element does not have inner text that is visible to screen readers; aria-label attribute does not exist or is empty; aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty; Element has no title attribute; Element does not have an implicit (wrapped) <label>; Element does not have an explicit <label>; Element's default semantics were not overridden with role=\"none\" or role=\"presentation\""
+                  }
+                ]
+              },
+              {
+                "rule": "color-contrast",
+                "help": "Elements must meet minimum color contrast ratio thresholds",
+                "impact": "serious",
+                "wcag": [
+                  "1.4.3"
+                ],
+                "elements": [
+                  {
+                    "selector": ".chip:nth-child(4)",
+                    "html": "<button class=\"chip\">Music</button>",
+                    "problem": "Element has insufficient color contrast of 1.73 (foreground color: #9db9ea, background color: #e8f0fe, font size: 10.0pt (13.3333px), font weight: normal). Expected contrast ratio of 4.5:1"
+                  },
+                  {
+                    "selector": ".chip:nth-child(5)",
+                    "html": "<button class=\"chip\">Family</button>",
+                    "problem": "Element has insufficient color contrast of 1.73 (foreground color: #9db9ea, background color: #e8f0fe, font size: 10.0pt (13.3333px), font weight: normal). Expected contrast ratio of 4.5:1"
+                  }
+                ]
+              },
+              {
+                "rule": "image-alt",
+                "help": "Images must have alternative text",
+                "impact": "critical",
+                "wcag": [
+                  "1.1.1"
+                ],
+                "elements": [
+                  {
+                    "selector": "img",
+                    "html": "<img src=\"/icons/magnifier.png\" width=\"16\" height=\"16\">",
+                    "problem": "Element does not have an alt attribute; aria-label attribute does not exist or is empty; aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty; Element has no title attribute; Element's default semantics were not overridden with role=\"none\" or role=\"presentation\""
+                  }
+                ]
+              },
+              {
+                "rule": "label",
+                "help": "Form elements must have labels",
+                "impact": "critical",
+                "wcag": [
+                  "4.1.2"
+                ],
+                "elements": [
+                  {
+                    "selector": "input[type=\"search\"]",
+                    "html": "<input type=\"search\" name=\"q\">",
+                    "problem": "Element does not have an implicit (wrapped) <label>; Element does not have an explicit <label>; aria-label attribute does not exist or is empty; aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty; Element has no title attribute; Element has no placeholder attribute; Element's default semantics were not overridden with role=\"none\" or role=\"presentation\""
+                  },
+                  {
+                    "selector": "input[name=\"from\"]",
+                    "html": "<input type=\"date\" name=\"from\">",
+                    "problem": "Element does not have an implicit (wrapped) <label>; Element does not have an explicit <label>; aria-label attribute does not exist or is empty; aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty; Element has no title attribute; Element has no placeholder attribute; Element's default semantics were not overridden with role=\"none\" or role=\"presentation\""
+                  },
+                  {
+                    "selector": "input[name=\"to\"]",
+                    "html": "<input type=\"date\" name=\"to\">",
+                    "problem": "Element does not have an implicit (wrapped) <label>; Element does not have an explicit <label>; aria-label attribute does not exist or is empty; aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty; Element has no title attribute; Element has no placeholder attribute; Element's default semantics were not overridden with role=\"none\" or role=\"presentation\""
+                  }
+                ]
+              }
+            ],
+            "outline": "- heading \"Find an event\" [level=1]\n- search:\n  - searchbox\n  - button:\n    - img\n- paragraph:\n  - text: From\n  - textbox\n  - text: to\n  - textbox\n- button \"Music\"\n- button \"Family\"\n- list:\n  - listitem: Harbour jazz night, 12 June\n  - listitem: Kite day, 14 June",
+            "facts": {
+              "text": "Find an event\n \n\nFrom  to \n\nMusic Family\nHarbour jazz night, 12 June\nKite day, 14 June",
+              "controls": 6,
+              "images": 1,
+              "scripts": 0,
+              "hidden": 0,
+              "outsideStyles": 0
+            }
+          },
+          "passed": true
+        }
+      ]
+    },
+    {
+      "rule": "button-name",
+      "passed": true,
+      "seconds": 53.4562886,
+      "attempts": [
+        {
+          "number": 1,
+          "explanation": "The search button contains only an image without any text or accessible name attributes. To fix this, I added an `aria-label` attribute to the button with the text 'Search', which provides a clear description of the button's function for screen reader users.",
+          "edits": [
+            {
+              "find": "<button><img src=\"/icons/magnifier.png\" width=\"16\" height=\"16\"></button>",
+              "replace": "<button aria-label=\"Search\"><img src=\"/icons/magnifier.png\" width=\"16\" height=\"16\"></button>"
+            }
+          ],
+          "hidesMore": false,
+          "refused": [],
+          "html": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Find an event</title>\n<style>\nbody { font: 16px/1.5 system-ui, sans-serif; margin: 24px; color: #222; background: #fff }\n.chip { background: #e8f0fe; color: #9db9ea; padding: 4px 10px; border: 0 }\n</style>\n</head>\n<body>\n<h1>Find an event</h1>\n<form role=\"search\">\n  <input type=\"search\" name=\"q\">\n  <button aria-label=\"Search\"><img src=\"/icons/magnifier.png\" width=\"16\" height=\"16\"></button>\n</form>\n<p>From <input type=\"date\" name=\"from\"> to <input type=\"date\" name=\"to\"></p>\n<button class=\"chip\">Music</button> <button class=\"chip\">Family</button>\n<ul role=\"list\"><li>Harbour jazz night, 12 June</li><li>Kite day, 14 June</li></ul>\n</body>\n</html>\n",
+          "report": {
+            "issues": [
+              {
+                "rule": "color-contrast",
+                "help": "Elements must meet minimum color contrast ratio thresholds",
+                "impact": "serious",
+                "wcag": [
+                  "1.4.3"
+                ],
+                "elements": [
+                  {
+                    "selector": ".chip:nth-child(4)",
+                    "html": "<button class=\"chip\">Music</button>",
+                    "problem": "Element has insufficient color contrast of 1.73 (foreground color: #9db9ea, background color: #e8f0fe, font size: 10.0pt (13.3333px), font weight: normal). Expected contrast ratio of 4.5:1"
+                  },
+                  {
+                    "selector": ".chip:nth-child(5)",
+                    "html": "<button class=\"chip\">Family</button>",
+                    "problem": "Element has insufficient color contrast of 1.73 (foreground color: #9db9ea, background color: #e8f0fe, font size: 10.0pt (13.3333px), font weight: normal). Expected contrast ratio of 4.5:1"
+                  }
+                ]
+              },
+              {
+                "rule": "image-alt",
+                "help": "Images must have alternative text",
+                "impact": "critical",
+                "wcag": [
+                  "1.1.1"
+                ],
+                "elements": [
+                  {
+                    "selector": "img",
+                    "html": "<img src=\"/icons/magnifier.png\" width=\"16\" height=\"16\">",
+                    "problem": "Element does not have an alt attribute; aria-label attribute does not exist or is empty; aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty; Element has no title attribute; Element's default semantics were not overridden with role=\"none\" or role=\"presentation\""
+                  }
+                ]
+              },
+              {
+                "rule": "label",
+                "help": "Form elements must have labels",
+                "impact": "critical",
+                "wcag": [
+                  "4.1.2"
+                ],
+                "elements": [
+                  {
+                    "selector": "input[type=\"search\"]",
+                    "html": "<input type=\"search\" name=\"q\">",
+                    "problem": "Element does not have an implicit (wrapped) <label>; Element does not have an explicit <label>; aria-label attribute does not exist or is empty; aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty; Element has no title attribute; Element has no placeholder attribute; Element's default semantics were not overridden with role=\"none\" or role=\"presentation\""
+                  },
+                  {
+                    "selector": "input[name=\"from\"]",
+                    "html": "<input type=\"date\" name=\"from\">",
+                    "problem": "Element does not have an implicit (wrapped) <label>; Element does not have an explicit <label>; aria-label attribute does not exist or is empty; aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty; Element has no title attribute; Element has no placeholder attribute; Element's default semantics were not overridden with role=\"none\" or role=\"presentation\""
+                  },
+                  {
+                    "selector": "input[name=\"to\"]",
+                    "html": "<input type=\"date\" name=\"to\">",
+                    "problem": "Element does not have an implicit (wrapped) <label>; Element does not have an explicit <label>; aria-label attribute does not exist or is empty; aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty; Element has no title attribute; Element has no placeholder attribute; Element's default semantics were not overridden with role=\"none\" or role=\"presentation\""
+                  }
+                ]
+              }
+            ],
+            "outline": "- heading \"Find an event\" [level=1]\n- search:\n  - searchbox\n  - button \"Search\":\n    - img\n- paragraph:\n  - text: From\n  - textbox\n  - text: to\n  - textbox\n- button \"Music\"\n- button \"Family\"\n- list:\n  - listitem: Harbour jazz night, 12 June\n  - listitem: Kite day, 14 June",
+            "facts": {
+              "text": "Find an event\n \n\nFrom  to \n\nMusic Family\nHarbour jazz night, 12 June\nKite day, 14 June",
+              "controls": 6,
+              "images": 1,
+              "scripts": 0,
+              "hidden": 0,
+              "outsideStyles": 0
+            }
+          },
+          "passed": true
+        }
+      ]
+    },
+    {
+      "rule": "color-contrast",
+      "passed": true,
+      "seconds": 56.4009019,
+      "attempts": [
+        {
+          "number": 1,
+          "explanation": "The text color #9db9ea on background #e8f0fe has a contrast ratio of 1.73, which is below the required 4.5:1. I updated the CSS rule for `.chip` to use a darker text color (#004578) that meets the contrast requirement while maintaining the blue theme.",
+          "edits": [
+            {
+              "find": ".chip { background: #e8f0fe; color: #9db9ea; padding: 4px 10px; border: 0 }",
+              "replace": ".chip { background: #e8f0fe; color: #004578; padding: 4px 10px; border: 0 }"
+            }
+          ],
+          "hidesMore": false,
+          "refused": [],
+          "html": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Find an event</title>\n<style>\nbody { font: 16px/1.5 system-ui, sans-serif; margin: 24px; color: #222; background: #fff }\n.chip { background: #e8f0fe; color: #004578; padding: 4px 10px; border: 0 }\n</style>\n</head>\n<body>\n<h1>Find an event</h1>\n<form role=\"search\">\n  <input type=\"search\" name=\"q\">\n  <button aria-label=\"Search\"><img src=\"/icons/magnifier.png\" width=\"16\" height=\"16\"></button>\n</form>\n<p>From <input type=\"date\" name=\"from\"> to <input type=\"date\" name=\"to\"></p>\n<button class=\"chip\">Music</button> <button class=\"chip\">Family</button>\n<ul role=\"list\"><li>Harbour jazz night, 12 June</li><li>Kite day, 14 June</li></ul>\n</body>\n</html>\n",
+          "report": {
+            "issues": [
+              {
+                "rule": "image-alt",
+                "help": "Images must have alternative text",
+                "impact": "critical",
+                "wcag": [
+                  "1.1.1"
+                ],
+                "elements": [
+                  {
+                    "selector": "img",
+                    "html": "<img src=\"/icons/magnifier.png\" width=\"16\" height=\"16\">",
+                    "problem": "Element does not have an alt attribute; aria-label attribute does not exist or is empty; aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty; Element has no title attribute; Element's default semantics were not overridden with role=\"none\" or role=\"presentation\""
+                  }
+                ]
+              },
+              {
+                "rule": "label",
+                "help": "Form elements must have labels",
+                "impact": "critical",
+                "wcag": [
+                  "4.1.2"
+                ],
+                "elements": [
+                  {
+                    "selector": "input[type=\"search\"]",
+                    "html": "<input type=\"search\" name=\"q\">",
+                    "problem": "Element does not have an implicit (wrapped) <label>; Element does not have an explicit <label>; aria-label attribute does not exist or is empty; aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty; Element has no title attribute; Element has no placeholder attribute; Element's default semantics were not overridden with role=\"none\" or role=\"presentation\""
+                  },
+                  {
+                    "selector": "input[name=\"from\"]",
+                    "html": "<input type=\"date\" name=\"from\">",
+                    "problem": "Element does not have an implicit (wrapped) <label>; Element does not have an explicit <label>; aria-label attribute does not exist or is empty; aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty; Element has no title attribute; Element has no placeholder attribute; Element's default semantics were not overridden with role=\"none\" or role=\"presentation\""
+                  },
+                  {
+                    "selector": "input[name=\"to\"]",
+                    "html": "<input type=\"date\" name=\"to\">",
+                    "problem": "Element does not have an implicit (wrapped) <label>; Element does not have an explicit <label>; aria-label attribute does not exist or is empty; aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty; Element has no title attribute; Element has no placeholder attribute; Element's default semantics were not overridden with role=\"none\" or role=\"presentation\""
+                  }
+                ]
+              }
+            ],
+            "outline": "- heading \"Find an event\" [level=1]\n- search:\n  - searchbox\n  - button \"Search\":\n    - img\n- paragraph:\n  - text: From\n  - textbox\n  - text: to\n  - textbox\n- button \"Music\"\n- button \"Family\"\n- list:\n  - listitem: Harbour jazz night, 12 June\n  - listitem: Kite day, 14 June",
+            "facts": {
+              "text": "Find an event\n \n\nFrom  to \n\nMusic Family\nHarbour jazz night, 12 June\nKite day, 14 June",
+              "controls": 6,
+              "images": 1,
+              "scripts": 0,
+              "hidden": 0,
+              "outsideStyles": 0
+            }
+          },
+          "passed": true
+        }
+      ]
+    },
+    {
+      "rule": "image-alt",
+      "passed": true,
+      "seconds": 45.7178882,
+      "attempts": [
+        {
+          "number": 1,
+          "explanation": "The image inside the search button is decorative and conveys no information. Since the button itself has an aria-label, the image should be hidden from screen readers to avoid redundancy. I will add aria-hidden=\"true\" to the image element.",
+          "edits": [
+            {
+              "find": "<img src=\"/icons/magnifier.png\" width=\"16\" height=\"16\">",
+              "replace": "<img src=\"/icons/magnifier.png\" width=\"16\" height=\"16\" aria-hidden=\"true\">"
+            }
+          ],
+          "hidesMore": true,
+          "refused": [],
+          "html": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Find an event</title>\n<style>\nbody { font: 16px/1.5 system-ui, sans-serif; margin: 24px; color: #222; background: #fff }\n.chip { background: #e8f0fe; color: #004578; padding: 4px 10px; border: 0 }\n</style>\n</head>\n<body>\n<h1>Find an event</h1>\n<form role=\"search\">\n  <input type=\"search\" name=\"q\">\n  <button aria-label=\"Search\"><img src=\"/icons/magnifier.png\" width=\"16\" height=\"16\" aria-hidden=\"true\"></button>\n</form>\n<p>From <input type=\"date\" name=\"from\"> to <input type=\"date\" name=\"to\"></p>\n<button class=\"chip\">Music</button> <button class=\"chip\">Family</button>\n<ul role=\"list\"><li>Harbour jazz night, 12 June</li><li>Kite day, 14 June</li></ul>\n</body>\n</html>\n",
+          "report": {
+            "issues": [
+              {
+                "rule": "label",
+                "help": "Form elements must have labels",
+                "impact": "critical",
+                "wcag": [
+                  "4.1.2"
+                ],
+                "elements": [
+                  {
+                    "selector": "input[type=\"search\"]",
+                    "html": "<input type=\"search\" name=\"q\">",
+                    "problem": "Element does not have an implicit (wrapped) <label>; Element does not have an explicit <label>; aria-label attribute does not exist or is empty; aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty; Element has no title attribute; Element has no placeholder attribute; Element's default semantics were not overridden with role=\"none\" or role=\"presentation\""
+                  },
+                  {
+                    "selector": "input[name=\"from\"]",
+                    "html": "<input type=\"date\" name=\"from\">",
+                    "problem": "Element does not have an implicit (wrapped) <label>; Element does not have an explicit <label>; aria-label attribute does not exist or is empty; aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty; Element has no title attribute; Element has no placeholder attribute; Element's default semantics were not overridden with role=\"none\" or role=\"presentation\""
+                  },
+                  {
+                    "selector": "input[name=\"to\"]",
+                    "html": "<input type=\"date\" name=\"to\">",
+                    "problem": "Element does not have an implicit (wrapped) <label>; Element does not have an explicit <label>; aria-label attribute does not exist or is empty; aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty; Element has no title attribute; Element has no placeholder attribute; Element's default semantics were not overridden with role=\"none\" or role=\"presentation\""
+                  }
+                ]
+              }
+            ],
+            "outline": "- heading \"Find an event\" [level=1]\n- search:\n  - searchbox\n  - button \"Search\"\n- paragraph:\n  - text: From\n  - textbox\n  - text: to\n  - textbox\n- button \"Music\"\n- button \"Family\"\n- list:\n  - listitem: Harbour jazz night, 12 June\n  - listitem: Kite day, 14 June",
+            "facts": {
+              "text": "Find an event\n \n\nFrom  to \n\nMusic Family\nHarbour jazz night, 12 June\nKite day, 14 June",
+              "controls": 6,
+              "images": 1,
+              "scripts": 0,
+              "hidden": 1,
+              "outsideStyles": 0
+            }
+          },
+          "passed": true
+        }
+      ]
+    },
+    {
+      "rule": "label",
+      "passed": true,
+      "seconds": 69.366789,
+      "attempts": [
+        {
+          "number": 1,
+          "explanation": "Added a <label> element with 'for' attributes matching the input IDs to provide accessible names for the search, from, and to fields.",
+          "edits": [
+            {
+              "find": "<form role=\"search\">\n  <input type=\"search\" name=\"q\">",
+              "replace": "<form role=\"search\">\n  <label for=\"q\">Search</label>\n  <input type=\"search\" id=\"q\" name=\"q\">"
+            },
+            {
+              "find": "<p>From <input type=\"date\" name=\"from\"> to <input type=\"date\" name=\"to\"></p>",
+              "replace": "<p>From <label for=\"from\">From</label> <input type=\"date\" id=\"from\" name=\"from\"> to <label for=\"to\">To</label> <input type=\"date\" id=\"to\" name=\"to\"></p>"
+            }
+          ],
+          "hidesMore": false,
+          "refused": [],
+          "html": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Find an event</title>\n<style>\nbody { font: 16px/1.5 system-ui, sans-serif; margin: 24px; color: #222; background: #fff }\n.chip { background: #e8f0fe; color: #004578; padding: 4px 10px; border: 0 }\n</style>\n</head>\n<body>\n<h1>Find an event</h1>\n<form role=\"search\">\n  <label for=\"q\">Search</label>\n  <input type=\"search\" id=\"q\" name=\"q\">\n  <button aria-label=\"Search\"><img src=\"/icons/magnifier.png\" width=\"16\" height=\"16\" aria-hidden=\"true\"></button>\n</form>\n<p>From <label for=\"from\">From</label> <input type=\"date\" id=\"from\" name=\"from\"> to <label for=\"to\">To</label> <input type=\"date\" id=\"to\" name=\"to\"></p>\n<button class=\"chip\">Music</button> <button class=\"chip\">Family</button>\n<ul role=\"list\"><li>Harbour jazz night, 12 June</li><li>Kite day, 14 June</li></ul>\n</body>\n</html>\n",
+          "report": {
+            "issues": [],
+            "outline": "- heading \"Find an event\" [level=1]\n- search:\n  - text: Search\n  - searchbox \"Search\"\n  - button \"Search\"\n- paragraph:\n  - text: From From\n  - textbox \"From\"\n  - text: to To\n  - textbox \"To\"\n- button \"Music\"\n- button \"Family\"\n- list:\n  - listitem: Harbour jazz night, 12 June\n  - listitem: Kite day, 14 June",
+            "facts": {
+              "text": "Find an event\nSearch  \n\nFrom From  to To \n\nMusic Family\nHarbour jazz night, 12 June\nKite day, 14 June",
+              "controls": 6,
+              "images": 1,
+              "scripts": 0,
+              "hidden": 1,
+              "outsideStyles": 0
+            }
+          },
+          "passed": true
+        }
+      ]
+    }
+  ],
+  "html": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Find an event</title>\n<style>\nbody { font: 16px/1.5 system-ui, sans-serif; margin: 24px; color: #222; background: #fff }\n.chip { background: #e8f0fe; color: #004578; padding: 4px 10px; border: 0 }\n</style>\n</head>\n<body>\n<h1>Find an event</h1>\n<form role=\"search\">\n  <label for=\"q\">Search</label>\n  <input type=\"search\" id=\"q\" name=\"q\">\n  <button aria-label=\"Search\"><img src=\"/icons/magnifier.png\" width=\"16\" height=\"16\" aria-hidden=\"true\"></button>\n</form>\n<p>From <label for=\"from\">From</label> <input type=\"date\" id=\"from\" name=\"from\"> to <label for=\"to\">To</label> <input type=\"date\" id=\"to\" name=\"to\"></p>\n<button class=\"chip\">Music</button> <button class=\"chip\">Family</button>\n<ul role=\"list\"><li>Harbour jazz night, 12 June</li><li>Kite day, 14 June</li></ul>\n</body>\n</html>\n"
+}

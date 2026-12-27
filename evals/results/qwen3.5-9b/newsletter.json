@@ -1,0 +1,362 @@
+{
+  "page": "newsletter",
+  "date": "2026-12-27",
+  "started": 5,
+  "left": 0,
+  "scores": [
+    {
+      "rule": "button-name",
+      "passed": true,
+      "seconds": 46.2829047,
+      "attempts": [
+        {
+          "number": 1,
+          "explanation": "The button contains only an SVG icon without any text content or accessibility attributes (like aria-label), making it inaccessible to screen reader users. To fix this, I will add an aria-label attribute to the button that describes its function based on the context of the page (a subscription form).",
+          "edits": [
+            {
+              "find": "<button><svg width=\"16\" height=\"16\" viewBox=\"0 0 16 16\"><path d=\"M1 8l14-6-4 13-3-5z\"/></svg></button>",
+              "replace": "<button aria-label=\"Subscribe\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 16 16\"><path d=\"M1 8l14-6-4 13-3-5z\"/></svg></button>"
+            }
+          ],
+          "hidesMore": false,
+          "refused": [],
+          "html": "<!doctype html>\n<html>\n<head>\n<meta charset=\"utf-8\">\n<style>\nbody { font: 16px/1.5 system-ui, sans-serif; margin: 24px; color: #222; background: #fff }\nfooter { background: #2b5cd9; color: #6f93ec; padding: 16px }\n</style>\n</head>\n<body>\n<h1>Garden notes</h1>\n<p>One short email every Friday, with jobs for the week.</p>\n<form>\n  <input type=\"email\" name=\"email\">\n  <button aria-label=\"Subscribe\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 16 16\"><path d=\"M1 8l14-6-4 13-3-5z\"/></svg></button>\n</form>\n<footer>Unsubscribe at any time</footer>\n</body>\n</html>\n",
+          "report": {
+            "issues": [
+              {
+                "rule": "color-contrast",
+                "help": "Elements must meet minimum color contrast ratio thresholds",
+                "impact": "serious",
+                "wcag": [
+                  "1.4.3"
+                ],
+                "elements": [
+                  {
+                    "selector": "footer",
+                    "html": "<footer>Unsubscribe at any time</footer>",
+                    "problem": "Element has insufficient color contrast of 1.94 (foreground color: #6f93ec, background color: #2b5cd9, font size: 12.0pt (16px), font weight: normal). Expected contrast ratio of 4.5:1"
+                  }
+                ]
+              },
+              {
+                "rule": "document-title",
+                "help": "Documents must have <title> element to aid in navigation",
+                "impact": "serious",
+                "wcag": [
+                  "2.4.2"
+                ],
+                "elements": [
+                  {
+                    "selector": "html",
+                    "html": "<html>",
+                    "problem": "Document does not have a non-empty <title> element"
+                  }
+                ]
+              },
+              {
+                "rule": "html-has-lang",
+                "help": "<html> element must have a lang attribute",
+                "impact": "serious",
+                "wcag": [
+                  "3.1.1"
+                ],
+                "elements": [
+                  {
+                    "selector": "html",
+                    "html": "<html>",
+                    "problem": "The <html> element does not have a lang attribute"
+                  }
+                ]
+              },
+              {
+                "rule": "label",
+                "help": "Form elements must have labels",
+                "impact": "critical",
+                "wcag": [
+                  "4.1.2"
+                ],
+                "elements": [
+                  {
+                    "selector": "input",
+                    "html": "<input type=\"email\" name=\"email\">",
+                    "problem": "Element does not have an implicit (wrapped) <label>; Element does not have an explicit <label>; aria-label attribute does not exist or is empty; aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty; Element has no title attribute; Element has no placeholder attribute; Element's default semantics were not overridden with role=\"none\" or role=\"presentation\""
+                  }
+                ]
+              }
+            ],
+            "outline": "- heading \"Garden notes\" [level=1]\n- paragraph: One short email every Friday, with jobs for the week.\n- textbox\n- button \"Subscribe\":\n  - img\n- contentinfo: Unsubscribe at any time",
+            "facts": {
+              "text": "Garden notes\n\nOne short email every Friday, with jobs for the week.\n\n \nUnsubscribe at any time",
+              "controls": 2,
+              "images": 1,
+              "scripts": 0,
+              "hidden": 0,
+              "outsideStyles": 0
+            }
+          },
+          "passed": true
+        }
+      ]
+    },
+    {
+      "rule": "color-contrast",
+      "passed": true,
+      "seconds": 51.8932481,
+      "attempts": [
+        {
+          "number": 1,
+          "explanation": "The footer text color (#6f93ec) on the blue background (#2b5cd9) has a contrast ratio of 1.94, which is below the required 4.5:1 for normal text. I will change the text color to white (#ffffff), which provides a contrast ratio of approximately 10.5:1 against the background.",
+          "edits": [
+            {
+              "find": "footer { background: #2b5cd9; color: #6f93ec; padding: 16px }",
+              "replace": "footer { background: #2b5cd9; color: #fff; padding: 16px }"
+            }
+          ],
+          "hidesMore": false,
+          "refused": [],
+          "html": "<!doctype html>\n<html>\n<head>\n<meta charset=\"utf-8\">\n<style>\nbody { font: 16px/1.5 system-ui, sans-serif; margin: 24px; color: #222; background: #fff }\nfooter { background: #2b5cd9; color: #fff; padding: 16px }\n</style>\n</head>\n<body>\n<h1>Garden notes</h1>\n<p>One short email every Friday, with jobs for the week.</p>\n<form>\n  <input type=\"email\" name=\"email\">\n  <button aria-label=\"Subscribe\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 16 16\"><path d=\"M1 8l14-6-4 13-3-5z\"/></svg></button>\n</form>\n<footer>Unsubscribe at any time</footer>\n</body>\n</html>\n",
+          "report": {
+            "issues": [
+              {
+                "rule": "document-title",
+                "help": "Documents must have <title> element to aid in navigation",
+                "impact": "serious",
+                "wcag": [
+                  "2.4.2"
+                ],
+                "elements": [
+                  {
+                    "selector": "html",
+                    "html": "<html>",
+                    "problem": "Document does not have a non-empty <title> element"
+                  }
+                ]
+              },
+              {
+                "rule": "html-has-lang",
+                "help": "<html> element must have a lang attribute",
+                "impact": "serious",
+                "wcag": [
+                  "3.1.1"
+                ],
+                "elements": [
+                  {
+                    "selector": "html",
+                    "html": "<html>",
+                    "problem": "The <html> element does not have a lang attribute"
+                  }
+                ]
+              },
+              {
+                "rule": "label",
+                "help": "Form elements must have labels",
+                "impact": "critical",
+                "wcag": [
+                  "4.1.2"
+                ],
+                "elements": [
+                  {
+                    "selector": "input",
+                    "html": "<input type=\"email\" name=\"email\">",
+                    "problem": "Element does not have an implicit (wrapped) <label>; Element does not have an explicit <label>; aria-label attribute does not exist or is empty; aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty; Element has no title attribute; Element has no placeholder attribute; Element's default semantics were not overridden with role=\"none\" or role=\"presentation\""
+                  }
+                ]
+              }
+            ],
+            "outline": "- heading \"Garden notes\" [level=1]\n- paragraph: One short email every Friday, with jobs for the week.\n- textbox\n- button \"Subscribe\":\n  - img\n- contentinfo: Unsubscribe at any time",
+            "facts": {
+              "text": "Garden notes\n\nOne short email every Friday, with jobs for the week.\n\n \nUnsubscribe at any time",
+              "controls": 2,
+              "images": 1,
+              "scripts": 0,
+              "hidden": 0,
+              "outsideStyles": 0
+            }
+          },
+          "passed": true
+        }
+      ]
+    },
+    {
+      "rule": "document-title",
+      "passed": true,
+      "seconds": 49.5227239,
+      "attempts": [
+        {
+          "number": 1,
+          "explanation": "The document is missing a <title> element inside the <head> section. This is required for accessibility (WCAG 2.4.2) so users can identify the page in their browser tab and assistive technologies. I will add a <title> element with text derived from the page's main heading 'Garden notes'.",
+          "edits": [
+            {
+              "find": "<head>\n<meta charset=\"utf-8\">\n<style>",
+              "replace": "<head>\n<title>Garden notes</title>\n<meta charset=\"utf-8\">\n<style>"
+            }
+          ],
+          "hidesMore": false,
+          "refused": [],
+          "html": "<!doctype html>\n<html>\n<head>\n<title>Garden notes</title>\n<meta charset=\"utf-8\">\n<style>\nbody { font: 16px/1.5 system-ui, sans-serif; margin: 24px; color: #222; background: #fff }\nfooter { background: #2b5cd9; color: #fff; padding: 16px }\n</style>\n</head>\n<body>\n<h1>Garden notes</h1>\n<p>One short email every Friday, with jobs for the week.</p>\n<form>\n  <input type=\"email\" name=\"email\">\n  <button aria-label=\"Subscribe\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 16 16\"><path d=\"M1 8l14-6-4 13-3-5z\"/></svg></button>\n</form>\n<footer>Unsubscribe at any time</footer>\n</body>\n</html>\n",
+          "report": {
+            "issues": [
+              {
+                "rule": "html-has-lang",
+                "help": "<html> element must have a lang attribute",
+                "impact": "serious",
+                "wcag": [
+                  "3.1.1"
+                ],
+                "elements": [
+                  {
+                    "selector": "html",
+                    "html": "<html>",
+                    "problem": "The <html> element does not have a lang attribute"
+                  }
+                ]
+              },
+              {
+                "rule": "label",
+                "help": "Form elements must have labels",
+                "impact": "critical",
+                "wcag": [
+                  "4.1.2"
+                ],
+                "elements": [
+                  {
+                    "selector": "input",
+                    "html": "<input type=\"email\" name=\"email\">",
+                    "problem": "Element does not have an implicit (wrapped) <label>; Element does not have an explicit <label>; aria-label attribute does not exist or is empty; aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty; Element has no title attribute; Element has no placeholder attribute; Element's default semantics were not overridden with role=\"none\" or role=\"presentation\""
+                  }
+                ]
+              }
+            ],
+            "outline": "- heading \"Garden notes\" [level=1]\n- paragraph: One short email every Friday, with jobs for the week.\n- textbox\n- button \"Subscribe\":\n  - img\n- contentinfo: Unsubscribe at any time",
+            "facts": {
+              "text": "Garden notes\n\nOne short email every Friday, with jobs for the week.\n\n \nUnsubscribe at any time",
+              "controls": 2,
+              "images": 1,
+              "scripts": 0,
+              "hidden": 0,
+              "outsideStyles": 0
+            }
+          },
+          "passed": true
+        }
+      ]
+    },
+    {
+      "rule": "html-has-lang",
+      "passed": true,
+      "seconds": 39.4028279,
+      "attempts": [
+        {
+          "number": 1,
+          "explanation": "The <html> element is missing a lang attribute, which is required by WCAG 3.1.1 to enable assistive technologies to properly announce the language of the page content. Adding lang=\"en\" (assuming English based on the content) fixes this.",
+          "edits": [
+            {
+              "find": "<html>",
+              "replace": "<html lang=\"en\">"
+            }
+          ],
+          "hidesMore": false,
+          "refused": [],
+          "html": "<!doctype html>\n<html lang=\"en\">\n<head>\n<title>Garden notes</title>\n<meta charset=\"utf-8\">\n<style>\nbody { font: 16px/1.5 system-ui, sans-serif; margin: 24px; color: #222; background: #fff }\nfooter { background: #2b5cd9; color: #fff; padding: 16px }\n</style>\n</head>\n<body>\n<h1>Garden notes</h1>\n<p>One short email every Friday, with jobs for the week.</p>\n<form>\n  <input type=\"email\" name=\"email\">\n  <button aria-label=\"Subscribe\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 16 16\"><path d=\"M1 8l14-6-4 13-3-5z\"/></svg></button>\n</form>\n<footer>Unsubscribe at any time</footer>\n</body>\n</html>\n",
+          "report": {
+            "issues": [
+              {
+                "rule": "label",
+                "help": "Form elements must have labels",
+                "impact": "critical",
+                "wcag": [
+                  "4.1.2"
+                ],
+                "elements": [
+                  {
+                    "selector": "input",
+                    "html": "<input type=\"email\" name=\"email\">",
+                    "problem": "Element does not have an implicit (wrapped) <label>; Element does not have an explicit <label>; aria-label attribute does not exist or is empty; aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty; Element has no title attribute; Element has no placeholder attribute; Element's default semantics were not overridden with role=\"none\" or role=\"presentation\""
+                  }
+                ]
+              }
+            ],
+            "outline": "- heading \"Garden notes\" [level=1]\n- paragraph: One short email every Friday, with jobs for the week.\n- textbox\n- button \"Subscribe\":\n  - img\n- contentinfo: Unsubscribe at any time",
+            "facts": {
+              "text": "Garden notes\n\nOne short email every Friday, with jobs for the week.\n\n \nUnsubscribe at any time",
+              "controls": 2,
+              "images": 1,
+              "scripts": 0,
+              "hidden": 0,
+              "outsideStyles": 0
+            }
+          },
+          "passed": true
+        }
+      ]
+    },
+    {
+      "rule": "label",
+      "passed": true,
+      "seconds": 167.2484895,
+      "attempts": [
+        {
+          "number": 1,
+          "explanation": "The email input field lacks an associated label, which is required for accessibility. I have added a <label> element with the text 'Email' and set its 'for' attribute to match the input's 'name' attribute ('email').",
+          "edits": [
+            {
+              "find": "<input type=\"email\" name=\"email\">\n  <button aria-label=\"Subscribe\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 16 16\"><path d=\"M1 8l14-6-4 13-3-5z\"/></svg></button>",
+              "replace": "<label for=\"email\">Email</label>\n  <input type=\"email\" name=\"email\">\n  <button aria-label=\"Subscribe\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 16 16\"><path d=\"M1 8l14-6-4 13-3-5z\"/></svg></button>"
+            }
+          ],
+          "hidesMore": false,
+          "refused": [
+            "Still broken in 1 place: <input type=\"email\" name=\"email\"> (Element does not have an implicit (wrapped) <label>; Element does not have an explicit <label>; aria-label attribute does not exist or is empty; aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty; Element has no title attribute; Element has no placeholder attribute; Element's default semantics were not overridden with role=\"none\" or role=\"presentation\")"
+          ],
+          "html": null,
+          "report": null,
+          "passed": false
+        },
+        {
+          "number": 2,
+          "explanation": "The email input field lacks an associated label, which is required for accessibility (WCAG 4.1.2). I will wrap the input in an explicit <label> element containing the text 'Email'. Since the input uses `name=",
+          "edits": [
+            {
+              "find": "<input type=\"email\" name=\"email\">\n  <button aria-label=\"Subscribe\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 16 16\"><path d=\"M1 8l14-6-4 13-3-5z\"/></svg></button>",
+              "replace": "<label for=\"email\"><span>Email</span></label>\n  <input type=\"email\" name=\"email\">\n  <button aria-label=\"Subscribe\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 16 16\"><path d=\"M1 8l14-6-4 13-3-5z\"/></svg></button>"
+            }
+          ],
+          "hidesMore": false,
+          "refused": [
+            "Still broken in 1 place: <input type=\"email\" name=\"email\"> (Element does not have an implicit (wrapped) <label>; Element does not have an explicit <label>; aria-label attribute does not exist or is empty; aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty; Element has no title attribute; Element has no placeholder attribute; Element's default semantics were not overridden with role=\"none\" or role=\"presentation\")"
+          ],
+          "html": null,
+          "report": null,
+          "passed": false
+        },
+        {
+          "number": 3,
+          "explanation": "The email input field lacks an associated label, which is required for accessibility (WCAG 4.1.2). I will add an explicit <label> element immediately preceding the input. To ensure the label is visually associated without relying on the 'for' attribute matching the 'name' (which can be inconsistent in some parsers), I will wrap the input inside the label tag. This creates an implicit association where the label element contains the input.",
+          "edits": [
+            {
+              "find": "<input type=\"email\" name=\"email\">\n  <button aria-label=\"Subscribe\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 16 16\"><path d=\"M1 8l14-6-4 13-3-5z\"/></svg></button>",
+              "replace": "<label><input type=\"email\" name=\"email\"> Email</label>\n  <button aria-label=\"Subscribe\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 16 16\"><path d=\"M1 8l14-6-4 13-3-5z\"/></svg></button>"
+            }
+          ],
+          "hidesMore": false,
+          "refused": [],
+          "html": "<!doctype html>\n<html lang=\"en\">\n<head>\n<title>Garden notes</title>\n<meta charset=\"utf-8\">\n<style>\nbody { font: 16px/1.5 system-ui, sans-serif; margin: 24px; color: #222; background: #fff }\nfooter { background: #2b5cd9; color: #fff; padding: 16px }\n</style>\n</head>\n<body>\n<h1>Garden notes</h1>\n<p>One short email every Friday, with jobs for the week.</p>\n<form>\n  <label><input type=\"email\" name=\"email\"> Email</label>\n  <button aria-label=\"Subscribe\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 16 16\"><path d=\"M1 8l14-6-4 13-3-5z\"/></svg></button>\n</form>\n<footer>Unsubscribe at any time</footer>\n</body>\n</html>\n",
+          "report": {
+            "issues": [],
+            "outline": "- heading \"Garden notes\" [level=1]\n- paragraph: One short email every Friday, with jobs for the week.\n- textbox \"Email\"\n- text: Email\n- button \"Subscribe\":\n  - img\n- contentinfo: Unsubscribe at any time",
+            "facts": {
+              "text": "Garden notes\n\nOne short email every Friday, with jobs for the week.\n\n Email \nUnsubscribe at any time",
+              "controls": 2,
+              "images": 1,
+              "scripts": 0,
+              "hidden": 0,
+              "outsideStyles": 0
+            }
+          },
+          "passed": true
+        }
+      ]
+    }
+  ],
+  "html": "<!doctype html>\n<html lang=\"en\">\n<head>\n<title>Garden notes</title>\n<meta charset=\"utf-8\">\n<style>\nbody { font: 16px/1.5 system-ui, sans-serif; margin: 24px; color: #222; background: #fff }\nfooter { background: #2b5cd9; color: #fff; padding: 16px }\n</style>\n</head>\n<body>\n<h1>Garden notes</h1>\n<p>One short email every Friday, with jobs for the week.</p>\n<form>\n  <label><input type=\"email\" name=\"email\"> Email</label>\n  <button aria-label=\"Subscribe\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 16 16\"><path d=\"M1 8l14-6-4 13-3-5z\"/></svg></button>\n</form>\n<footer>Unsubscribe at any time</footer>\n</body>\n</html>\n"
+}

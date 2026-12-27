@@ -1,0 +1,237 @@
+{
+  "page": "shoe-shop",
+  "date": "2026-12-27",
+  "started": 4,
+  "left": 0,
+  "scores": [
+    {
+      "rule": "button-name",
+      "passed": true,
+      "seconds": 78.0727774,
+      "attempts": [
+        {
+          "number": 1,
+          "explanation": "The button contains only an SVG icon with no text or accessible name. To fix the WCAG 4.1.2 issue, I added an aria-label attribute with the text 'Cart' to describe the button's function to screen readers.",
+          "edits": [
+            {
+              "find": "<button class=\"icon\" onclick=\"openCart()\"><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\"><path d=\"M3 4h2l3 12h10l3-8H7\"/><circle cx=\"9\" cy=\"20\" r=\"1.5\"/><circle cx=\"17\" cy=\"20\" r=\"1.5\"/></svg></button>",
+              "replace": "<button class=\"icon\" aria-label=\"Cart\" onclick=\"openCart()\"><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\"><path d=\"M3 4h2l3 12h10l3-8H7\"/><circle cx=\"9\" cy=\"20\" r=\"1.5\"/><circle cx=\"17\" cy=\"20\" r=\"1.5\"/></svg></button>"
+            }
+          ],
+          "hidesMore": false,
+          "refused": [],
+          "html": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Trail shoes</title>\n<style>\nbody { font: 16px/1.5 system-ui, sans-serif; margin: 24px; color: #222; background: #fff }\n.card { width: 220px } .was { color: #c9c9c9 } .icon { width: 40px; height: 40px }\n</style>\n</head>\n<body>\n<h1>Trail shoes</h1>\n<button class=\"icon\" aria-label=\"Cart\" onclick=\"openCart()\"><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\"><path d=\"M3 4h2l3 12h10l3-8H7\"/><circle cx=\"9\" cy=\"20\" r=\"1.5\"/><circle cx=\"17\" cy=\"20\" r=\"1.5\"/></svg></button>\n<div class=\"card\">\n  <img src=\"/shoes/ridge-runner-red.jpg\" width=\"200\" height=\"140\">\n  <h2>Ridge Runner, red</h2>\n  <p>$89 <span class=\"was\">$120</span></p>\n  <a href=\"/shoes/ridge-runner\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 16 16\"><path d=\"M4 2l6 6-6 6\"/></svg></a>\n</div>\n</body>\n</html>\n",
+          "report": {
+            "issues": [
+              {
+                "rule": "color-contrast",
+                "help": "Elements must meet minimum color contrast ratio thresholds",
+                "impact": "serious",
+                "wcag": [
+                  "1.4.3"
+                ],
+                "elements": [
+                  {
+                    "selector": "span",
+                    "html": "<span class=\"was\">$120</span>",
+                    "problem": "Element has insufficient color contrast of 1.65 (foreground color: #c9c9c9, background color: #ffffff, font size: 12.0pt (16px), font weight: normal). Expected contrast ratio of 4.5:1"
+                  }
+                ]
+              },
+              {
+                "rule": "image-alt",
+                "help": "Images must have alternative text",
+                "impact": "critical",
+                "wcag": [
+                  "1.1.1"
+                ],
+                "elements": [
+                  {
+                    "selector": "img",
+                    "html": "<img src=\"/shoes/ridge-runner-red.jpg\" width=\"200\" height=\"140\">",
+                    "problem": "Element does not have an alt attribute; aria-label attribute does not exist or is empty; aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty; Element has no title attribute; Element's default semantics were not overridden with role=\"none\" or role=\"presentation\""
+                  }
+                ]
+              },
+              {
+                "rule": "link-name",
+                "help": "Links must have discernible text",
+                "impact": "serious",
+                "wcag": [
+                  "2.4.4",
+                  "4.1.2"
+                ],
+                "elements": [
+                  {
+                    "selector": "a",
+                    "html": "<a href=\"/shoes/ridge-runner\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 16 16\"><path d=\"M4 2l6 6-6 6\"></path></svg></a>",
+                    "problem": "Element is in tab order and does not have accessible text; Element does not have text that is visible to screen readers; aria-label attribute does not exist or is empty; aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty; Element has no title attribute"
+                  }
+                ]
+              }
+            ],
+            "outline": "- heading \"Trail shoes\" [level=1]\n- button \"Cart\":\n  - img\n- img\n- heading \"Ridge Runner, red\" [level=2]\n- paragraph: $89 $120\n- link:\n  - /url: /shoes/ridge-runner\n  - img",
+            "facts": {
+              "text": "Trail shoes\nRidge Runner, red\n\n$89 $120",
+              "controls": 2,
+              "images": 3,
+              "scripts": 1,
+              "hidden": 0,
+              "outsideStyles": 0
+            }
+          },
+          "passed": true
+        }
+      ]
+    },
+    {
+      "rule": "color-contrast",
+      "passed": true,
+      "seconds": 77.5875352,
+      "attempts": [
+        {
+          "number": 1,
+          "explanation": "The element <span class=\"was\">$120</span> has a light gray color (#c9c9c9) on a white background, resulting in a contrast ratio of 1.65:1, which is below the required 4.5:1 for normal text. To fix this, the color of the text inside the span must be changed to a dark color that meets the contrast threshold. The style rule `.was { color: #c9c9c9 }` is responsible for this color. Changing the color value in that rule to a dark gray (e.g., #666666) will provide sufficient contrast while maintaining the visual style of a crossed-out or old price.",
+          "edits": [
+            {
+              "find": ".was { color: #c9c9c9 }",
+              "replace": ".was { color: #666666 }"
+            }
+          ],
+          "hidesMore": false,
+          "refused": [],
+          "html": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Trail shoes</title>\n<style>\nbody { font: 16px/1.5 system-ui, sans-serif; margin: 24px; color: #222; background: #fff }\n.card { width: 220px } .was { color: #666666 } .icon { width: 40px; height: 40px }\n</style>\n</head>\n<body>\n<h1>Trail shoes</h1>\n<button class=\"icon\" aria-label=\"Cart\" onclick=\"openCart()\"><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\"><path d=\"M3 4h2l3 12h10l3-8H7\"/><circle cx=\"9\" cy=\"20\" r=\"1.5\"/><circle cx=\"17\" cy=\"20\" r=\"1.5\"/></svg></button>\n<div class=\"card\">\n  <img src=\"/shoes/ridge-runner-red.jpg\" width=\"200\" height=\"140\">\n  <h2>Ridge Runner, red</h2>\n  <p>$89 <span class=\"was\">$120</span></p>\n  <a href=\"/shoes/ridge-runner\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 16 16\"><path d=\"M4 2l6 6-6 6\"/></svg></a>\n</div>\n</body>\n</html>\n",
+          "report": {
+            "issues": [
+              {
+                "rule": "image-alt",
+                "help": "Images must have alternative text",
+                "impact": "critical",
+                "wcag": [
+                  "1.1.1"
+                ],
+                "elements": [
+                  {
+                    "selector": "img",
+                    "html": "<img src=\"/shoes/ridge-runner-red.jpg\" width=\"200\" height=\"140\">",
+                    "problem": "Element does not have an alt attribute; aria-label attribute does not exist or is empty; aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty; Element has no title attribute; Element's default semantics were not overridden with role=\"none\" or role=\"presentation\""
+                  }
+                ]
+              },
+              {
+                "rule": "link-name",
+                "help": "Links must have discernible text",
+                "impact": "serious",
+                "wcag": [
+                  "2.4.4",
+                  "4.1.2"
+                ],
+                "elements": [
+                  {
+                    "selector": "a",
+                    "html": "<a href=\"/shoes/ridge-runner\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 16 16\"><path d=\"M4 2l6 6-6 6\"></path></svg></a>",
+                    "problem": "Element is in tab order and does not have accessible text; Element does not have text that is visible to screen readers; aria-label attribute does not exist or is empty; aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty; Element has no title attribute"
+                  }
+                ]
+              }
+            ],
+            "outline": "- heading \"Trail shoes\" [level=1]\n- button \"Cart\":\n  - img\n- img\n- heading \"Ridge Runner, red\" [level=2]\n- paragraph: $89 $120\n- link:\n  - /url: /shoes/ridge-runner\n  - img",
+            "facts": {
+              "text": "Trail shoes\nRidge Runner, red\n\n$89 $120",
+              "controls": 2,
+              "images": 3,
+              "scripts": 1,
+              "hidden": 0,
+              "outsideStyles": 0
+            }
+          },
+          "passed": true
+        }
+      ]
+    },
+    {
+      "rule": "image-alt",
+      "passed": true,
+      "seconds": 52.0535694,
+      "attempts": [
+        {
+          "number": 1,
+          "explanation": "The image of the shoe lacks alternative text, which is required for screen readers to describe the content to visually impaired users. I have added an `alt` attribute describing the product shown in the image.",
+          "edits": [
+            {
+              "find": "<img src=\"/shoes/ridge-runner-red.jpg\" width=\"200\" height=\"140\">",
+              "replace": "<img src=\"/shoes/ridge-runner-red.jpg\" width=\"200\" height=\"140\" alt=\"Ridge Runner, red trail shoe\">"
+            }
+          ],
+          "hidesMore": false,
+          "refused": [],
+          "html": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Trail shoes</title>\n<style>\nbody { font: 16px/1.5 system-ui, sans-serif; margin: 24px; color: #222; background: #fff }\n.card { width: 220px } .was { color: #666666 } .icon { width: 40px; height: 40px }\n</style>\n</head>\n<body>\n<h1>Trail shoes</h1>\n<button class=\"icon\" aria-label=\"Cart\" onclick=\"openCart()\"><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\"><path d=\"M3 4h2l3 12h10l3-8H7\"/><circle cx=\"9\" cy=\"20\" r=\"1.5\"/><circle cx=\"17\" cy=\"20\" r=\"1.5\"/></svg></button>\n<div class=\"card\">\n  <img src=\"/shoes/ridge-runner-red.jpg\" width=\"200\" height=\"140\" alt=\"Ridge Runner, red trail shoe\">\n  <h2>Ridge Runner, red</h2>\n  <p>$89 <span class=\"was\">$120</span></p>\n  <a href=\"/shoes/ridge-runner\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 16 16\"><path d=\"M4 2l6 6-6 6\"/></svg></a>\n</div>\n</body>\n</html>\n",
+          "report": {
+            "issues": [
+              {
+                "rule": "link-name",
+                "help": "Links must have discernible text",
+                "impact": "serious",
+                "wcag": [
+                  "2.4.4",
+                  "4.1.2"
+                ],
+                "elements": [
+                  {
+                    "selector": "a",
+                    "html": "<a href=\"/shoes/ridge-runner\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 16 16\"><path d=\"M4 2l6 6-6 6\"></path></svg></a>",
+                    "problem": "Element is in tab order and does not have accessible text; Element does not have text that is visible to screen readers; aria-label attribute does not exist or is empty; aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty; Element has no title attribute"
+                  }
+                ]
+              }
+            ],
+            "outline": "- heading \"Trail shoes\" [level=1]\n- button \"Cart\":\n  - img\n- img \"Ridge Runner, red trail shoe\"\n- heading \"Ridge Runner, red\" [level=2]\n- paragraph: $89 $120\n- link:\n  - /url: /shoes/ridge-runner\n  - img",
+            "facts": {
+              "text": "Trail shoes\nRidge Runner, red\n\n$89 $120",
+              "controls": 2,
+              "images": 3,
+              "scripts": 1,
+              "hidden": 0,
+              "outsideStyles": 0
+            }
+          },
+          "passed": true
+        }
+      ]
+    },
+    {
+      "rule": "link-name",
+      "passed": true,
+      "seconds": 56.2522297,
+      "attempts": [
+        {
+          "number": 1,
+          "explanation": "The link contains only an SVG icon with no accessible text. I added an aria-label attribute to the <a> element to describe the action (viewing the product details).",
+          "edits": [
+            {
+              "find": "<a href=\"/shoes/ridge-runner\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 16 16\"><path d=\"M4 2l6 6-6 6\"/></svg></a>",
+              "replace": "<a href=\"/shoes/ridge-runner\" aria-label=\"View Ridge Runner details\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 16 16\"><path d=\"M4 2l6 6-6 6\"/></svg></a>"
+            }
+          ],
+          "hidesMore": false,
+          "refused": [],
+          "html": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Trail shoes</title>\n<style>\nbody { font: 16px/1.5 system-ui, sans-serif; margin: 24px; color: #222; background: #fff }\n.card { width: 220px } .was { color: #666666 } .icon { width: 40px; height: 40px }\n</style>\n</head>\n<body>\n<h1>Trail shoes</h1>\n<button class=\"icon\" aria-label=\"Cart\" onclick=\"openCart()\"><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\"><path d=\"M3 4h2l3 12h10l3-8H7\"/><circle cx=\"9\" cy=\"20\" r=\"1.5\"/><circle cx=\"17\" cy=\"20\" r=\"1.5\"/></svg></button>\n<div class=\"card\">\n  <img src=\"/shoes/ridge-runner-red.jpg\" width=\"200\" height=\"140\" alt=\"Ridge Runner, red trail shoe\">\n  <h2>Ridge Runner, red</h2>\n  <p>$89 <span class=\"was\">$120</span></p>\n  <a href=\"/shoes/ridge-runner\" aria-label=\"View Ridge Runner details\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 16 16\"><path d=\"M4 2l6 6-6 6\"/></svg></a>\n</div>\n</body>\n</html>\n",
+          "report": {
+            "issues": [],
+            "outline": "- heading \"Trail shoes\" [level=1]\n- button \"Cart\":\n  - img\n- img \"Ridge Runner, red trail shoe\"\n- heading \"Ridge Runner, red\" [level=2]\n- paragraph: $89 $120\n- link \"View Ridge Runner details\":\n  - /url: /shoes/ridge-runner\n  - img",
+            "facts": {
+              "text": "Trail shoes\nRidge Runner, red\n\n$89 $120",
+              "controls": 2,
+              "images": 3,
+              "scripts": 1,
+              "hidden": 0,
+              "outsideStyles": 0
+            }
+          },
+          "passed": true
+        }
+      ]
+    }
+  ],
+  "html": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Trail shoes</title>\n<style>\nbody { font: 16px/1.5 system-ui, sans-serif; margin: 24px; color: #222; background: #fff }\n.card { width: 220px } .was { color: #666666 } .icon { width: 40px; height: 40px }\n</style>\n</head>\n<body>\n<h1>Trail shoes</h1>\n<button class=\"icon\" aria-label=\"Cart\" onclick=\"openCart()\"><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\"><path d=\"M3 4h2l3 12h10l3-8H7\"/><circle cx=\"9\" cy=\"20\" r=\"1.5\"/><circle cx=\"17\" cy=\"20\" r=\"1.5\"/></svg></button>\n<div class=\"card\">\n  <img src=\"/shoes/ridge-runner-red.jpg\" width=\"200\" height=\"140\" alt=\"Ridge Runner, red trail shoe\">\n  <h2>Ridge Runner, red</h2>\n  <p>$89 <span class=\"was\">$120</span></p>\n  <a href=\"/shoes/ridge-runner\" aria-label=\"View Ridge Runner details\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 16 16\"><path d=\"M4 2l6 6-6 6\"/></svg></a>\n</div>\n</body>\n</html>\n"
+}

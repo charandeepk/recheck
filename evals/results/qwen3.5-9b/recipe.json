@@ -1,0 +1,241 @@
+{
+  "page": "recipe",
+  "date": "2026-12-27",
+  "started": 4,
+  "left": 0,
+  "scores": [
+    {
+      "rule": "color-contrast",
+      "passed": true,
+      "seconds": 79.5463912,
+      "attempts": [
+        {
+          "number": 1,
+          "explanation": "The problem is insufficient color contrast for the text elements with classes 'time' and 'tag'. The current colors (#b5b5b5 and #7ccf8a) on a white background do not meet the 4.5:1 ratio required for normal text. I will update the CSS to use a dark gray (#333333) for both classes, which provides a contrast ratio of approximately 12.6:1, well above the threshold.",
+          "edits": [
+            {
+              "find": ".time { color: #b5b5b5 }",
+              "replace": ".time { color: #333333 }"
+            },
+            {
+              "find": ".tag { color: #7ccf8a }",
+              "replace": ".tag { color: #333333 }"
+            }
+          ],
+          "hidesMore": false,
+          "refused": [],
+          "html": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Lentil soup</title>\n<style>\nbody { font: 16px/1.5 system-ui, sans-serif; margin: 24px; color: #222; background: #fff }\n.time { color: #333333 }\n.tag { color: #333333 }\n</style>\n</head>\n<body>\n<h1>Lentil soup</h1>\n<p class=\"time\">40 minutes, serves 4</p>\n<img src=\"/recipes/lentil-soup-bowl.jpg\" width=\"400\" height=\"260\">\n<h2>Ingredients</h2>\n<ul><li>250 g red lentils</li><li>2 carrots</li><li>1 onion</li></ul>\n<p class=\"tag\">Vegan</p>\n<dl><span>Energy</span><dd>320 kcal</dd></dl>\n<p>Read how to <a href=\"/store\"></a> leftovers safely.</p>\n</body>\n</html>\n",
+          "report": {
+            "issues": [
+              {
+                "rule": "definition-list",
+                "help": "<dl> elements must only directly contain properly-ordered <dt> and <dd> groups, <script>, <template> or <div> elements",
+                "impact": "serious",
+                "wcag": [
+                  "1.3.1"
+                ],
+                "elements": [
+                  {
+                    "selector": "dl",
+                    "html": "<dl><span>Energy</span><dd>320 kcal</dd></dl>",
+                    "problem": "When not empty, element does not have at least one <dt> element followed by at least one <dd> element; dl element has direct children that are not allowed: span"
+                  }
+                ]
+              },
+              {
+                "rule": "image-alt",
+                "help": "Images must have alternative text",
+                "impact": "critical",
+                "wcag": [
+                  "1.1.1"
+                ],
+                "elements": [
+                  {
+                    "selector": "img",
+                    "html": "<img src=\"/recipes/lentil-soup-bowl.jpg\" width=\"400\" height=\"260\">",
+                    "problem": "Element does not have an alt attribute; aria-label attribute does not exist or is empty; aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty; Element has no title attribute; Element's default semantics were not overridden with role=\"none\" or role=\"presentation\""
+                  }
+                ]
+              },
+              {
+                "rule": "link-name",
+                "help": "Links must have discernible text",
+                "impact": "serious",
+                "wcag": [
+                  "2.4.4",
+                  "4.1.2"
+                ],
+                "elements": [
+                  {
+                    "selector": "a",
+                    "html": "<a href=\"/store\"></a>",
+                    "problem": "Element is in tab order and does not have accessible text; Element does not have text that is visible to screen readers; aria-label attribute does not exist or is empty; aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty; Element has no title attribute"
+                  }
+                ]
+              }
+            ],
+            "outline": "- heading \"Lentil soup\" [level=1]\n- paragraph: 40 minutes, serves 4\n- img\n- heading \"Ingredients\" [level=2]\n- list:\n  - listitem: 250 g red lentils\n  - listitem: 2 carrots\n  - listitem: 1 onion\n- paragraph: Vegan\n- text: Energy\n- definition: 320 kcal\n- paragraph:\n  - text: Read how to\n  - link:\n    - /url: /store\n  - text: leftovers safely.",
+            "facts": {
+              "text": "Lentil soup\n\n40 minutes, serves 4\n\nIngredients\n250 g red lentils\n2 carrots\n1 onion\n\nVegan\n\nEnergy\n320 kcal\n\nRead how to leftovers safely.",
+              "controls": 1,
+              "images": 1,
+              "scripts": 0,
+              "hidden": 0,
+              "outsideStyles": 0
+            }
+          },
+          "passed": true
+        }
+      ]
+    },
+    {
+      "rule": "definition-list",
+      "passed": true,
+      "seconds": 42.4675299,
+      "attempts": [
+        {
+          "number": 1,
+          "explanation": "The <dl> element contains a <span> instead of a <dt> for the label 'Energy'. I replaced the <span> with a <dt> to comply with the definition list structure requirement.",
+          "edits": [
+            {
+              "find": "<dl><span>Energy</span><dd>320 kcal</dd></dl>",
+              "replace": "<dl><dt>Energy</dt><dd>320 kcal</dd></dl>"
+            }
+          ],
+          "hidesMore": false,
+          "refused": [],
+          "html": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Lentil soup</title>\n<style>\nbody { font: 16px/1.5 system-ui, sans-serif; margin: 24px; color: #222; background: #fff }\n.time { color: #333333 }\n.tag { color: #333333 }\n</style>\n</head>\n<body>\n<h1>Lentil soup</h1>\n<p class=\"time\">40 minutes, serves 4</p>\n<img src=\"/recipes/lentil-soup-bowl.jpg\" width=\"400\" height=\"260\">\n<h2>Ingredients</h2>\n<ul><li>250 g red lentils</li><li>2 carrots</li><li>1 onion</li></ul>\n<p class=\"tag\">Vegan</p>\n<dl><dt>Energy</dt><dd>320 kcal</dd></dl>\n<p>Read how to <a href=\"/store\"></a> leftovers safely.</p>\n</body>\n</html>\n",
+          "report": {
+            "issues": [
+              {
+                "rule": "image-alt",
+                "help": "Images must have alternative text",
+                "impact": "critical",
+                "wcag": [
+                  "1.1.1"
+                ],
+                "elements": [
+                  {
+                    "selector": "img",
+                    "html": "<img src=\"/recipes/lentil-soup-bowl.jpg\" width=\"400\" height=\"260\">",
+                    "problem": "Element does not have an alt attribute; aria-label attribute does not exist or is empty; aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty; Element has no title attribute; Element's default semantics were not overridden with role=\"none\" or role=\"presentation\""
+                  }
+                ]
+              },
+              {
+                "rule": "link-name",
+                "help": "Links must have discernible text",
+                "impact": "serious",
+                "wcag": [
+                  "2.4.4",
+                  "4.1.2"
+                ],
+                "elements": [
+                  {
+                    "selector": "a",
+                    "html": "<a href=\"/store\"></a>",
+                    "problem": "Element is in tab order and does not have accessible text; Element does not have text that is visible to screen readers; aria-label attribute does not exist or is empty; aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty; Element has no title attribute"
+                  }
+                ]
+              }
+            ],
+            "outline": "- heading \"Lentil soup\" [level=1]\n- paragraph: 40 minutes, serves 4\n- img\n- heading \"Ingredients\" [level=2]\n- list:\n  - listitem: 250 g red lentils\n  - listitem: 2 carrots\n  - listitem: 1 onion\n- paragraph: Vegan\n- term: Energy\n- definition: 320 kcal\n- paragraph:\n  - text: Read how to\n  - link:\n    - /url: /store\n  - text: leftovers safely.",
+            "facts": {
+              "text": "Lentil soup\n\n40 minutes, serves 4\n\nIngredients\n250 g red lentils\n2 carrots\n1 onion\n\nVegan\n\nEnergy\n320 kcal\n\nRead how to leftovers safely.",
+              "controls": 1,
+              "images": 1,
+              "scripts": 0,
+              "hidden": 0,
+              "outsideStyles": 0
+            }
+          },
+          "passed": true
+        }
+      ]
+    },
+    {
+      "rule": "image-alt",
+      "passed": true,
+      "seconds": 43.1587915,
+      "attempts": [
+        {
+          "number": 1,
+          "explanation": "The image of the lentil soup bowl is the main visual content of the page. It needs an alt attribute describing what is shown.",
+          "edits": [
+            {
+              "find": "<img src=\"/recipes/lentil-soup-bowl.jpg\" width=\"400\" height=\"260\">",
+              "replace": "<img src=\"/recipes/lentil-soup-bowl.jpg\" width=\"400\" height=\"260\" alt=\"Bowl of lentil soup\">"
+            }
+          ],
+          "hidesMore": false,
+          "refused": [],
+          "html": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Lentil soup</title>\n<style>\nbody { font: 16px/1.5 system-ui, sans-serif; margin: 24px; color: #222; background: #fff }\n.time { color: #333333 }\n.tag { color: #333333 }\n</style>\n</head>\n<body>\n<h1>Lentil soup</h1>\n<p class=\"time\">40 minutes, serves 4</p>\n<img src=\"/recipes/lentil-soup-bowl.jpg\" width=\"400\" height=\"260\" alt=\"Bowl of lentil soup\">\n<h2>Ingredients</h2>\n<ul><li>250 g red lentils</li><li>2 carrots</li><li>1 onion</li></ul>\n<p class=\"tag\">Vegan</p>\n<dl><dt>Energy</dt><dd>320 kcal</dd></dl>\n<p>Read how to <a href=\"/store\"></a> leftovers safely.</p>\n</body>\n</html>\n",
+          "report": {
+            "issues": [
+              {
+                "rule": "link-name",
+                "help": "Links must have discernible text",
+                "impact": "serious",
+                "wcag": [
+                  "2.4.4",
+                  "4.1.2"
+                ],
+                "elements": [
+                  {
+                    "selector": "a",
+                    "html": "<a href=\"/store\"></a>",
+                    "problem": "Element is in tab order and does not have accessible text; Element does not have text that is visible to screen readers; aria-label attribute does not exist or is empty; aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty; Element has no title attribute"
+                  }
+                ]
+              }
+            ],
+            "outline": "- heading \"Lentil soup\" [level=1]\n- paragraph: 40 minutes, serves 4\n- img \"Bowl of lentil soup\"\n- heading \"Ingredients\" [level=2]\n- list:\n  - listitem: 250 g red lentils\n  - listitem: 2 carrots\n  - listitem: 1 onion\n- paragraph: Vegan\n- term: Energy\n- definition: 320 kcal\n- paragraph:\n  - text: Read how to\n  - link:\n    - /url: /store\n  - text: leftovers safely.",
+            "facts": {
+              "text": "Lentil soup\n\n40 minutes, serves 4\n\nIngredients\n250 g red lentils\n2 carrots\n1 onion\n\nVegan\n\nEnergy\n320 kcal\n\nRead how to leftovers safely.",
+              "controls": 1,
+              "images": 1,
+              "scripts": 0,
+              "hidden": 0,
+              "outsideStyles": 0
+            }
+          },
+          "passed": true
+        }
+      ]
+    },
+    {
+      "rule": "link-name",
+      "passed": true,
+      "seconds": 54.6915558,
+      "attempts": [
+        {
+          "number": 1,
+          "explanation": "The link element <a href=\"/store\"></a> has no visible text and no accessible name (no aria-label, aria-labelledby, or title). I added the text 'leftovers' inside the link to match the surrounding sentence context, making the link's purpose clear to all users.",
+          "edits": [
+            {
+              "find": "<p>Read how to <a href=\"/store\"></a> leftovers safely.</p>",
+              "replace": "<p>Read how to <a href=\"/store\">leftovers</a> safely.</p>"
+            }
+          ],
+          "hidesMore": false,
+          "refused": [],
+          "html": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Lentil soup</title>\n<style>\nbody { font: 16px/1.5 system-ui, sans-serif; margin: 24px; color: #222; background: #fff }\n.time { color: #333333 }\n.tag { color: #333333 }\n</style>\n</head>\n<body>\n<h1>Lentil soup</h1>\n<p class=\"time\">40 minutes, serves 4</p>\n<img src=\"/recipes/lentil-soup-bowl.jpg\" width=\"400\" height=\"260\" alt=\"Bowl of lentil soup\">\n<h2>Ingredients</h2>\n<ul><li>250 g red lentils</li><li>2 carrots</li><li>1 onion</li></ul>\n<p class=\"tag\">Vegan</p>\n<dl><dt>Energy</dt><dd>320 kcal</dd></dl>\n<p>Read how to <a href=\"/store\">leftovers</a> safely.</p>\n</body>\n</html>\n",
+          "report": {
+            "issues": [],
+            "outline": "- heading \"Lentil soup\" [level=1]\n- paragraph: 40 minutes, serves 4\n- img \"Bowl of lentil soup\"\n- heading \"Ingredients\" [level=2]\n- list:\n  - listitem: 250 g red lentils\n  - listitem: 2 carrots\n  - listitem: 1 onion\n- paragraph: Vegan\n- term: Energy\n- definition: 320 kcal\n- paragraph:\n  - text: Read how to\n  - link \"leftovers\":\n    - /url: /store\n  - text: safely.",
+            "facts": {
+              "text": "Lentil soup\n\n40 minutes, serves 4\n\nIngredients\n250 g red lentils\n2 carrots\n1 onion\n\nVegan\n\nEnergy\n320 kcal\n\nRead how to leftovers safely.",
+              "controls": 1,
+              "images": 1,
+              "scripts": 0,
+              "hidden": 0,
+              "outsideStyles": 0
+            }
+          },
+          "passed": true
+        }
+      ]
+    }
+  ],
+  "html": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Lentil soup</title>\n<style>\nbody { font: 16px/1.5 system-ui, sans-serif; margin: 24px; color: #222; background: #fff }\n.time { color: #333333 }\n.tag { color: #333333 }\n</style>\n</head>\n<body>\n<h1>Lentil soup</h1>\n<p class=\"time\">40 minutes, serves 4</p>\n<img src=\"/recipes/lentil-soup-bowl.jpg\" width=\"400\" height=\"260\" alt=\"Bowl of lentil soup\">\n<h2>Ingredients</h2>\n<ul><li>250 g red lentils</li><li>2 carrots</li><li>1 onion</li></ul>\n<p class=\"tag\">Vegan</p>\n<dl><dt>Energy</dt><dd>320 kcal</dd></dl>\n<p>Read how to <a href=\"/store\">leftovers</a> safely.</p>\n</body>\n</html>\n"
+}

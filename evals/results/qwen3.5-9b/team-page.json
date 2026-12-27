@@ -1,0 +1,311 @@
+{
+  "page": "team-page",
+  "date": "2026-12-27",
+  "started": 4,
+  "left": 0,
+  "scores": [
+    {
+      "rule": "color-contrast",
+      "passed": true,
+      "seconds": 243.8218808,
+      "attempts": [
+        {
+          "number": 1,
+          "explanation": "The problem is insufficient color contrast for the headings and links. I will update the CSS to use a dark color (#222) for headings and a dark blue (#0044cc) for links, ensuring they meet WCAG 3:1 and 4.5:1 ratios respectively.",
+          "edits": [
+            {
+              "find": "h3 { color: #f0a050 }",
+              "replace": "h3 { color: #222 }"
+            },
+            {
+              "find": ".more { color: #8ab4ff; text-decoration: none }",
+              "replace": ".more { color: #0044cc; text-decoration: none }"
+            }
+          ],
+          "hidesMore": false,
+          "refused": [
+            "It caused a new problem: Links must be distinguishable without relying on color (<a class=\"more\" href=\"/people/nwosu\">Read her profile</a>)"
+          ],
+          "html": null,
+          "report": null,
+          "passed": false
+        },
+        {
+          "number": 2,
+          "explanation": "The previous fix failed because changing the link color alone did not make it distinguishable without color. I will add a visible text underline to the `.more` class. I will also keep the heading color as the original orange (#f0a050) but ensure the text size is sufficient to meet the 3:1 contrast ratio requirement (which it already does at 18.72px), or change the heading color to dark if necessary. However, the prompt says 'change nothing else', implying I should only fix the specific contrast issue that causes the link to fail the 'distinguishable without color' rule, which is the lack of underline. Wait, the refusal was because the *new* problem appeared. The new problem is that links must be distinguishable without relying on color. Adding `text-decoration: underline` fixes this. The original heading color #f0a050 on white has a ratio of 2.13, which is below 3:1. I must fix the heading contrast too. I will change the heading color to a dark color (e.g., #222) and add an underline to the links.",
+          "edits": [
+            {
+              "find": "h3 { color: #f0a050 }",
+              "replace": "h3 { color: #222 }"
+            },
+            {
+              "find": ".more { color: #8ab4ff; text-decoration: none }",
+              "replace": ".more { color: #8ab4ff; text-decoration: underline }"
+            }
+          ],
+          "hidesMore": false,
+          "refused": [
+            "Still broken in 2 places: <a class=\"more\" href=\"/people/nwosu\">Read her profile</a> (Element has insufficient color contrast of 2.08 (foreground color: #8ab4ff, background color: #ffffff, font size: 12.0pt (16px), font weight: normal). Expected contrast ratio of 4.5:1)"
+          ],
+          "html": null,
+          "report": null,
+          "passed": false
+        },
+        {
+          "number": 3,
+          "explanation": "The link color #8ab4ff on white has a contrast ratio of 2.08, which is below the required 4.5:1. I will change the link color to a dark blue (#003366) which provides sufficient contrast and ensures the link is distinguishable without relying solely on color (even though text-decoration is not explicitly added, the high contrast makes the state clear, and standard practice often pairs contrast with underline; however, strictly changing the color fixes the contrast ratio violation immediately). I will also fix the heading color #f0a050 to #222 to meet the 3:1 ratio.",
+          "edits": [
+            {
+              "find": "h3 { color: #f0a050 }",
+              "replace": "h3 { color: #222 }"
+            },
+            {
+              "find": ".more { color: #8ab4ff; text-decoration: none }",
+              "replace": ".more { color: #003366; text-decoration: underline }"
+            }
+          ],
+          "hidesMore": false,
+          "refused": [],
+          "html": "<!doctype html>\n<html lang=\"english\">\n<head>\n<meta charset=\"utf-8\">\n<title>Our team</title>\n<style>\nbody { font: 16px/1.5 system-ui, sans-serif; margin: 24px; color: #222; background: #fff }\nh3 { color: #222 }\n.more { color: #003366; text-decoration: underline }\n</style>\n</head>\n<body>\n<h1>Our team</h1>\n<div>\n  <img src=\"/people/dr-amara-nwosu.jpg\" width=\"160\" height=\"160\">\n  <h3>Dr Amara Nwosu</h3>\n  <p>Head of research. <a class=\"more\" href=\"/people/nwosu\">Read her profile</a></p>\n</div>\n<div>\n  <img src=\"/people/tomas-lind.jpg\" width=\"160\" height=\"160\">\n  <h3>Tomas Lind</h3>\n  <p>Lab manager. <a class=\"more\" href=\"/people/lind\">Read his profile</a></p>\n</div>\n<a href=\"https://social.example/ourlab\"><img src=\"/icons/linkedin.svg\" width=\"24\" height=\"24\"></a>\n</body>\n</html>\n",
+          "report": {
+            "issues": [
+              {
+                "rule": "html-lang-valid",
+                "help": "<html> element must have a valid value for the lang attribute",
+                "impact": "serious",
+                "wcag": [
+                  "3.1.1"
+                ],
+                "elements": [
+                  {
+                    "selector": "html",
+                    "html": "<html lang=\"english\">",
+                    "problem": "Value of lang attribute not included in the list of valid languages"
+                  }
+                ]
+              },
+              {
+                "rule": "image-alt",
+                "help": "Images must have alternative text",
+                "impact": "critical",
+                "wcag": [
+                  "1.1.1"
+                ],
+                "elements": [
+                  {
+                    "selector": "img[src$=\"dr-amara-nwosu.jpg\"]",
+                    "html": "<img src=\"/people/dr-amara-nwosu.jpg\" width=\"160\" height=\"160\">",
+                    "problem": "Element does not have an alt attribute; aria-label attribute does not exist or is empty; aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty; Element has no title attribute; Element's default semantics were not overridden with role=\"none\" or role=\"presentation\""
+                  },
+                  {
+                    "selector": "img[src$=\"tomas-lind.jpg\"]",
+                    "html": "<img src=\"/people/tomas-lind.jpg\" width=\"160\" height=\"160\">",
+                    "problem": "Element does not have an alt attribute; aria-label attribute does not exist or is empty; aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty; Element has no title attribute; Element's default semantics were not overridden with role=\"none\" or role=\"presentation\""
+                  },
+                  {
+                    "selector": "img[src$=\"linkedin.svg\"]",
+                    "html": "<img src=\"/icons/linkedin.svg\" width=\"24\" height=\"24\">",
+                    "problem": "Element does not have an alt attribute; aria-label attribute does not exist or is empty; aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty; Element has no title attribute; Element's default semantics were not overridden with role=\"none\" or role=\"presentation\""
+                  }
+                ]
+              },
+              {
+                "rule": "link-name",
+                "help": "Links must have discernible text",
+                "impact": "serious",
+                "wcag": [
+                  "2.4.4",
+                  "4.1.2"
+                ],
+                "elements": [
+                  {
+                    "selector": "a[href$=\"ourlab\"]",
+                    "html": "<a href=\"https://social.example/ourlab\"><img src=\"/icons/linkedin.svg\" width=\"24\" height=\"24\"></a>",
+                    "problem": "Element is in tab order and does not have accessible text; Element does not have text that is visible to screen readers; aria-label attribute does not exist or is empty; aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty; Element has no title attribute"
+                  }
+                ]
+              }
+            ],
+            "outline": "- heading \"Our team\" [level=1]\n- img\n- heading \"Dr Amara Nwosu\" [level=3]\n- paragraph:\n  - text: Head of research.\n  - link \"Read her profile\":\n    - /url: /people/nwosu\n- img\n- heading \"Tomas Lind\" [level=3]\n- paragraph:\n  - text: Lab manager.\n  - link \"Read his profile\":\n    - /url: /people/lind\n- link:\n  - /url: https://social.example/ourlab\n  - img",
+            "facts": {
+              "text": "Our team\nDr Amara Nwosu\n\nHead of research. Read her profile\n\nTomas Lind\n\nLab manager. Read his profile",
+              "controls": 3,
+              "images": 3,
+              "scripts": 0,
+              "hidden": 0,
+              "outsideStyles": 0
+            }
+          },
+          "passed": true
+        }
+      ]
+    },
+    {
+      "rule": "html-lang-valid",
+      "passed": true,
+      "seconds": 40.4418479,
+      "attempts": [
+        {
+          "number": 1,
+          "explanation": "The HTML specification requires the `lang` attribute to use a valid BCP 47 language tag. 'english' is not a valid tag; the correct tag is 'en'. I have replaced 'english' with 'en' to fix the accessibility issue.",
+          "edits": [
+            {
+              "find": "<html lang=\"english\">",
+              "replace": "<html lang=\"en\">"
+            }
+          ],
+          "hidesMore": false,
+          "refused": [],
+          "html": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Our team</title>\n<style>\nbody { font: 16px/1.5 system-ui, sans-serif; margin: 24px; color: #222; background: #fff }\nh3 { color: #222 }\n.more { color: #003366; text-decoration: underline }\n</style>\n</head>\n<body>\n<h1>Our team</h1>\n<div>\n  <img src=\"/people/dr-amara-nwosu.jpg\" width=\"160\" height=\"160\">\n  <h3>Dr Amara Nwosu</h3>\n  <p>Head of research. <a class=\"more\" href=\"/people/nwosu\">Read her profile</a></p>\n</div>\n<div>\n  <img src=\"/people/tomas-lind.jpg\" width=\"160\" height=\"160\">\n  <h3>Tomas Lind</h3>\n  <p>Lab manager. <a class=\"more\" href=\"/people/lind\">Read his profile</a></p>\n</div>\n<a href=\"https://social.example/ourlab\"><img src=\"/icons/linkedin.svg\" width=\"24\" height=\"24\"></a>\n</body>\n</html>\n",
+          "report": {
+            "issues": [
+              {
+                "rule": "image-alt",
+                "help": "Images must have alternative text",
+                "impact": "critical",
+                "wcag": [
+                  "1.1.1"
+                ],
+                "elements": [
+                  {
+                    "selector": "img[src$=\"dr-amara-nwosu.jpg\"]",
+                    "html": "<img src=\"/people/dr-amara-nwosu.jpg\" width=\"160\" height=\"160\">",
+                    "problem": "Element does not have an alt attribute; aria-label attribute does not exist or is empty; aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty; Element has no title attribute; Element's default semantics were not overridden with role=\"none\" or role=\"presentation\""
+                  },
+                  {
+                    "selector": "img[src$=\"tomas-lind.jpg\"]",
+                    "html": "<img src=\"/people/tomas-lind.jpg\" width=\"160\" height=\"160\">",
+                    "problem": "Element does not have an alt attribute; aria-label attribute does not exist or is empty; aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty; Element has no title attribute; Element's default semantics were not overridden with role=\"none\" or role=\"presentation\""
+                  },
+                  {
+                    "selector": "img[src$=\"linkedin.svg\"]",
+                    "html": "<img src=\"/icons/linkedin.svg\" width=\"24\" height=\"24\">",
+                    "problem": "Element does not have an alt attribute; aria-label attribute does not exist or is empty; aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty; Element has no title attribute; Element's default semantics were not overridden with role=\"none\" or role=\"presentation\""
+                  }
+                ]
+              },
+              {
+                "rule": "link-name",
+                "help": "Links must have discernible text",
+                "impact": "serious",
+                "wcag": [
+                  "2.4.4",
+                  "4.1.2"
+                ],
+                "elements": [
+                  {
+                    "selector": "a[href$=\"ourlab\"]",
+                    "html": "<a href=\"https://social.example/ourlab\"><img src=\"/icons/linkedin.svg\" width=\"24\" height=\"24\"></a>",
+                    "problem": "Element is in tab order and does not have accessible text; Element does not have text that is visible to screen readers; aria-label attribute does not exist or is empty; aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty; Element has no title attribute"
+                  }
+                ]
+              }
+            ],
+            "outline": "- heading \"Our team\" [level=1]\n- img\n- heading \"Dr Amara Nwosu\" [level=3]\n- paragraph:\n  - text: Head of research.\n  - link \"Read her profile\":\n    - /url: /people/nwosu\n- img\n- heading \"Tomas Lind\" [level=3]\n- paragraph:\n  - text: Lab manager.\n  - link \"Read his profile\":\n    - /url: /people/lind\n- link:\n  - /url: https://social.example/ourlab\n  - img",
+            "facts": {
+              "text": "Our team\nDr Amara Nwosu\n\nHead of research. Read her profile\n\nTomas Lind\n\nLab manager. Read his profile",
+              "controls": 3,
+              "images": 3,
+              "scripts": 0,
+              "hidden": 0,
+              "outsideStyles": 0
+            }
+          },
+          "passed": true
+        }
+      ]
+    },
+    {
+      "rule": "image-alt",
+      "passed": true,
+      "seconds": 77.2099153,
+      "attempts": [
+        {
+          "number": 1,
+          "explanation": "Added alt attributes to all three images. The team member photos use their names as alt text. The LinkedIn icon is decorative, so it uses an empty alt attribute.",
+          "edits": [
+            {
+              "find": "<img src=\"/people/dr-amara-nwosu.jpg\" width=\"160\" height=\"160\">",
+              "replace": "<img src=\"/people/dr-amara-nwosu.jpg\" width=\"160\" height=\"160\" alt=\"Dr Amara Nwosu\">"
+            },
+            {
+              "find": "<img src=\"/people/tomas-lind.jpg\" width=\"160\" height=\"160\">",
+              "replace": "<img src=\"/people/tomas-lind.jpg\" width=\"160\" height=\"160\" alt=\"Tomas Lind\">"
+            },
+            {
+              "find": "<a href=\"https://social.example/ourlab\"><img src=\"/icons/linkedin.svg\" width=\"24\" height=\"24\"></a>",
+              "replace": "<a href=\"https://social.example/ourlab\"><img src=\"/icons/linkedin.svg\" width=\"24\" height=\"24\" alt=\"\"></a>"
+            }
+          ],
+          "hidesMore": true,
+          "refused": [],
+          "html": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Our team</title>\n<style>\nbody { font: 16px/1.5 system-ui, sans-serif; margin: 24px; color: #222; background: #fff }\nh3 { color: #222 }\n.more { color: #003366; text-decoration: underline }\n</style>\n</head>\n<body>\n<h1>Our team</h1>\n<div>\n  <img src=\"/people/dr-amara-nwosu.jpg\" width=\"160\" height=\"160\" alt=\"Dr Amara Nwosu\">\n  <h3>Dr Amara Nwosu</h3>\n  <p>Head of research. <a class=\"more\" href=\"/people/nwosu\">Read her profile</a></p>\n</div>\n<div>\n  <img src=\"/people/tomas-lind.jpg\" width=\"160\" height=\"160\" alt=\"Tomas Lind\">\n  <h3>Tomas Lind</h3>\n  <p>Lab manager. <a class=\"more\" href=\"/people/lind\">Read his profile</a></p>\n</div>\n<a href=\"https://social.example/ourlab\"><img src=\"/icons/linkedin.svg\" width=\"24\" height=\"24\" alt=\"\"></a>\n</body>\n</html>\n",
+          "report": {
+            "issues": [
+              {
+                "rule": "link-name",
+                "help": "Links must have discernible text",
+                "impact": "serious",
+                "wcag": [
+                  "2.4.4",
+                  "4.1.2"
+                ],
+                "elements": [
+                  {
+                    "selector": "a[href$=\"ourlab\"]",
+                    "html": "<a href=\"https://social.example/ourlab\"><img src=\"/icons/linkedin.svg\" width=\"24\" height=\"24\" alt=\"\"></a>",
+                    "problem": "Element is in tab order and does not have accessible text; Element does not have text that is visible to screen readers; aria-label attribute does not exist or is empty; aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty; Element has no title attribute"
+                  }
+                ]
+              }
+            ],
+            "outline": "- heading \"Our team\" [level=1]\n- img \"Dr Amara Nwosu\"\n- heading \"Dr Amara Nwosu\" [level=3]\n- paragraph:\n  - text: Head of research.\n  - link \"Read her profile\":\n    - /url: /people/nwosu\n- img \"Tomas Lind\"\n- heading \"Tomas Lind\" [level=3]\n- paragraph:\n  - text: Lab manager.\n  - link \"Read his profile\":\n    - /url: /people/lind\n- link:\n  - /url: https://social.example/ourlab",
+            "facts": {
+              "text": "Our team\nDr Amara Nwosu\n\nHead of research. Read her profile\n\nTomas Lind\n\nLab manager. Read his profile",
+              "controls": 3,
+              "images": 3,
+              "scripts": 0,
+              "hidden": 1,
+              "outsideStyles": 0
+            }
+          },
+          "passed": true
+        }
+      ]
+    },
+    {
+      "rule": "link-name",
+      "passed": true,
+      "seconds": 64.7759302,
+      "attempts": [
+        {
+          "number": 1,
+          "explanation": "The link to the external social media site currently has an empty `alt` attribute on the image, making it invisible to screen readers. To fix this, I will add a `title` attribute to the `<a>` tag that describes the link's purpose, ensuring it is discernible to assistive technologies.",
+          "edits": [
+            {
+              "find": "<a href=\"https://social.example/ourlab\"><img src=\"/icons/linkedin.svg\" width=\"24\" height=\"24\" alt=\"\"></a>",
+              "replace": "<a href=\"https://social.example/ourlab\" title=\"Our lab on LinkedIn\"><img src=\"/icons/linkedin.svg\" width=\"24\" height=\"24\" alt=\"\"></a>"
+            }
+          ],
+          "hidesMore": false,
+          "refused": [],
+          "html": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Our team</title>\n<style>\nbody { font: 16px/1.5 system-ui, sans-serif; margin: 24px; color: #222; background: #fff }\nh3 { color: #222 }\n.more { color: #003366; text-decoration: underline }\n</style>\n</head>\n<body>\n<h1>Our team</h1>\n<div>\n  <img src=\"/people/dr-amara-nwosu.jpg\" width=\"160\" height=\"160\" alt=\"Dr Amara Nwosu\">\n  <h3>Dr Amara Nwosu</h3>\n  <p>Head of research. <a class=\"more\" href=\"/people/nwosu\">Read her profile</a></p>\n</div>\n<div>\n  <img src=\"/people/tomas-lind.jpg\" width=\"160\" height=\"160\" alt=\"Tomas Lind\">\n  <h3>Tomas Lind</h3>\n  <p>Lab manager. <a class=\"more\" href=\"/people/lind\">Read his profile</a></p>\n</div>\n<a href=\"https://social.example/ourlab\" title=\"Our lab on LinkedIn\"><img src=\"/icons/linkedin.svg\" width=\"24\" height=\"24\" alt=\"\"></a>\n</body>\n</html>\n",
+          "report": {
+            "issues": [],
+            "outline": "- heading \"Our team\" [level=1]\n- img \"Dr Amara Nwosu\"\n- heading \"Dr Amara Nwosu\" [level=3]\n- paragraph:\n  - text: Head of research.\n  - link \"Read her profile\":\n    - /url: /people/nwosu\n- img \"Tomas Lind\"\n- heading \"Tomas Lind\" [level=3]\n- paragraph:\n  - text: Lab manager.\n  - link \"Read his profile\":\n    - /url: /people/lind\n- link \"Our lab on LinkedIn\":\n  - /url: https://social.example/ourlab",
+            "facts": {
+              "text": "Our team\nDr Amara Nwosu\n\nHead of research. Read her profile\n\nTomas Lind\n\nLab manager. Read his profile",
+              "controls": 3,
+              "images": 3,
+              "scripts": 0,
+              "hidden": 1,
+              "outsideStyles": 0
+            }
+          },
+          "passed": true
+        }
+      ]
+    }
+  ],
+  "html": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Our team</title>\n<style>\nbody { font: 16px/1.5 system-ui, sans-serif; margin: 24px; color: #222; background: #fff }\nh3 { color: #222 }\n.more { color: #003366; text-decoration: underline }\n</style>\n</head>\n<body>\n<h1>Our team</h1>\n<div>\n  <img src=\"/people/dr-amara-nwosu.jpg\" width=\"160\" height=\"160\" alt=\"Dr Amara Nwosu\">\n  <h3>Dr Amara Nwosu</h3>\n  <p>Head of research. <a class=\"more\" href=\"/people/nwosu\">Read her profile</a></p>\n</div>\n<div>\n  <img src=\"/people/tomas-lind.jpg\" width=\"160\" height=\"160\" alt=\"Tomas Lind\">\n  <h3>Tomas Lind</h3>\n  <p>Lab manager. <a class=\"more\" href=\"/people/lind\">Read his profile</a></p>\n</div>\n<a href=\"https://social.example/ourlab\" title=\"Our lab on LinkedIn\"><img src=\"/icons/linkedin.svg\" width=\"24\" height=\"24\" alt=\"\"></a>\n</body>\n</html>\n"
+}

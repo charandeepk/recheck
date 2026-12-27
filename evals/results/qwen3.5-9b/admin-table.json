@@ -1,0 +1,206 @@
+{
+  "page": "admin-table",
+  "date": "2026-12-27",
+  "started": 3,
+  "left": 0,
+  "scores": [
+    {
+      "rule": "button-name",
+      "passed": true,
+      "seconds": 228.8105635,
+      "attempts": [
+        {
+          "number": 1,
+          "explanation": "The buttons only contain icons and no text, making them inaccessible to screen reader users. I have added aria-label attributes to describe the function of each button based on its class name and icon context.",
+          "edits": [
+            {
+              "find": "<button class=\"edit\"><i class=\"ico-pencil\"></i></button>",
+              "replace": "<button class=\"edit\" aria-label=\"Edit\"><i class=\"ico-pencil\"></i></button>"
+            },
+            {
+              "find": "<button class=\"del\"><i class=\"ico-trash\"></i></button>",
+              "replace": "<button class=\"del\" aria-label=\"Delete\"><i class=\"ico-trash\"></i></button>"
+            }
+          ],
+          "hidesMore": false,
+          "refused": [
+            "This text is in the page more than once, so more of the surrounding code is needed: <button class=\"edit\"><i class=\"ico-pencil\"></i></button>"
+          ],
+          "html": null,
+          "report": null,
+          "passed": false
+        },
+        {
+          "number": 2,
+          "explanation": "The previous fix was rejected because the string to be replaced appeared multiple times in the source, violating the constraint that 'find' must appear only once. To fix the accessibility issue for all instances without duplicating code blocks, I will add the `aria-label` attribute directly to the `<i>` elements inside the buttons. This allows me to target a unique string (the icon tag with its specific class and empty content) for each replacement block, ensuring the fix is applied to all occurrences while adhering to the 'find once' rule.",
+          "edits": [
+            {
+              "find": "<button class=\"edit\"><i class=\"ico-pencil\"></i></button>",
+              "replace": "<button class=\"edit\"><i class=\"ico-pencil\" aria-label=\"Edit\"></i></button>"
+            },
+            {
+              "find": "<button class=\"del\"><i class=\"ico-trash\"></i></button>",
+              "replace": "<button class=\"del\"><i class=\"ico-trash\" aria-label=\"Delete\"></i></button>"
+            }
+          ],
+          "hidesMore": false,
+          "refused": [
+            "This text is in the page more than once, so more of the surrounding code is needed: <button class=\"edit\"><i class=\"ico-pencil\"></i></button>"
+          ],
+          "html": null,
+          "report": null,
+          "passed": false
+        },
+        {
+          "number": 3,
+          "explanation": "The previous attempts failed because the target string `<button class=\"edit\"><i class=\"ico-pencil\"></i></button>` appears twice in the source. To comply with the rule that 'find' must appear only once, I must include enough surrounding context to make the string unique to a single instance. I will target the second occurrence (Order 1043) by including the preceding text 'L. Moreau' and the row structure, then apply the same logic to the first occurrence (Order 1042) with 'R. Okafor'. This ensures unique matches for each edit.",
+          "edits": [
+            {
+              "find": "<td>L. Moreau</td><td><span class=\"pill\">Waiting</span></td>\n    <td class=\"row-actions\"><button class=\"edit\"><i class=\"ico-pencil\"></i></button> <button class=\"del\"><i class=\"ico-trash\"></i></button></td></tr>",
+              "replace": "<td>L. Moreau</td><td><span class=\"pill\">Waiting</span></td>\n    <td class=\"row-actions\"><button class=\"edit\" aria-label=\"Edit\"><i class=\"ico-pencil\"></i></button> <button class=\"del\" aria-label=\"Delete\"><i class=\"ico-trash\"></i></button></td></tr>"
+            },
+            {
+              "find": "<td>R. Okafor</td><td><span class=\"pill\">Waiting</span></td>\n    <td class=\"row-actions\"><button class=\"edit\"><i class=\"ico-pencil\"></i></button> <button class=\"del\"><i class=\"ico-trash\"></i></button></td></tr>",
+              "replace": "<td>R. Okafor</td><td><span class=\"pill\">Waiting</span></td>\n    <td class=\"row-actions\"><button class=\"edit\" aria-label=\"Edit\"><i class=\"ico-pencil\"></i></button> <button class=\"del\" aria-label=\"Delete\"><i class=\"ico-trash\"></i></button></td></tr>"
+            }
+          ],
+          "hidesMore": false,
+          "refused": [],
+          "html": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Orders</title>\n<style>\nbody { font: 16px/1.5 system-ui, sans-serif; margin: 24px; color: #222; background: #fff }\n.pill { background: #ffe08a; color: #d9a400; padding: 2px 8px }\n.row-actions button { width: 32px; height: 32px }\n</style>\n</head>\n<body>\n<h1>Orders</h1>\n<table>\n  <tr><th>Order</th><th>Customer</th><th>Status</th><th>Actions</th></tr>\n  <tr><td>1042</td><td>R. Okafor</td><td><span class=\"pill\">Waiting</span></td>\n    <td class=\"row-actions\"><button class=\"edit\" aria-label=\"Edit\"><i class=\"ico-pencil\"></i></button> <button class=\"del\" aria-label=\"Delete\"><i class=\"ico-trash\"></i></button></td></tr>\n  <tr><td>1043</td><td>L. Moreau</td><td><span class=\"pill\">Waiting</span></td>\n    <td class=\"row-actions\"><button class=\"edit\" aria-label=\"Edit\"><i class=\"ico-pencil\"></i></button> <button class=\"del\" aria-label=\"Delete\"><i class=\"ico-trash\"></i></button></td></tr>\n</table>\n<p>Show <select name=\"per-page\"><option>20</option><option>50</option></select> orders</p>\n</body>\n</html>\n",
+          "report": {
+            "issues": [
+              {
+                "rule": "color-contrast",
+                "help": "Elements must meet minimum color contrast ratio thresholds",
+                "impact": "serious",
+                "wcag": [
+                  "1.4.3"
+                ],
+                "elements": [
+                  {
+                    "selector": "tr:nth-child(2) > td:nth-child(3) > span",
+                    "html": "<span class=\"pill\">Waiting</span>",
+                    "problem": "Element has insufficient color contrast of 1.75 (foreground color: #d9a400, background color: #ffe08a, font size: 12.0pt (16px), font weight: normal). Expected contrast ratio of 4.5:1"
+                  },
+                  {
+                    "selector": "tr:nth-child(3) > td:nth-child(3) > span",
+                    "html": "<span class=\"pill\">Waiting</span>",
+                    "problem": "Element has insufficient color contrast of 1.75 (foreground color: #d9a400, background color: #ffe08a, font size: 12.0pt (16px), font weight: normal). Expected contrast ratio of 4.5:1"
+                  }
+                ]
+              },
+              {
+                "rule": "select-name",
+                "help": "Select element must have an accessible name",
+                "impact": "critical",
+                "wcag": [
+                  "4.1.2"
+                ],
+                "elements": [
+                  {
+                    "selector": "select",
+                    "html": "<select name=\"per-page\"><option>20</option><option>50</option></select>",
+                    "problem": "Element does not have an implicit (wrapped) <label>; Element does not have an explicit <label>; aria-label attribute does not exist or is empty; aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty; Element has no title attribute; Element's default semantics were not overridden with role=\"none\" or role=\"presentation\""
+                  }
+                ]
+              }
+            ],
+            "outline": "- heading \"Orders\" [level=1]\n- table:\n  - rowgroup:\n    - row \"Order Customer Status Actions\":\n      - columnheader \"Order\"\n      - columnheader \"Customer\"\n      - columnheader \"Status\"\n      - columnheader \"Actions\"\n    - row \"1042 R. Okafor Waiting Edit Delete\":\n      - cell \"1042\"\n      - cell \"R. Okafor\"\n      - cell \"Waiting\"\n      - cell \"Edit Delete\":\n        - button \"Edit\"\n        - button \"Delete\"\n    - row \"1043 L. Moreau Waiting Edit Delete\":\n      - cell \"1043\"\n      - cell \"L. Moreau\"\n      - cell \"Waiting\"\n      - cell \"Edit Delete\":\n        - button \"Edit\"\n        - button \"Delete\"\n- paragraph:\n  - text: Show\n  - combobox:\n    - option \"20\" [selected]\n    - option \"50\"\n  - text: orders",
+            "facts": {
+              "text": "Orders\nOrder\tCustomer\tStatus\tActions\n1042\tR. Okafor\tWaiting\t \n1043\tL. Moreau\tWaiting\t \n\nShow \n20\n50\n orders",
+              "controls": 5,
+              "images": 0,
+              "scripts": 0,
+              "hidden": 0,
+              "outsideStyles": 0
+            }
+          },
+          "passed": true
+        }
+      ]
+    },
+    {
+      "rule": "color-contrast",
+      "passed": true,
+      "seconds": 55.3185515,
+      "attempts": [
+        {
+          "number": 1,
+          "explanation": "The text color #d9a400 on background #ffe08a has a contrast ratio of 1.75, which is below the required 4.5:1 for normal text. I will update the CSS rule for `.pill` to use a dark foreground color (#5c4a00) that provides sufficient contrast against the light yellow background.",
+          "edits": [
+            {
+              "find": ".pill { background: #ffe08a; color: #d9a400; padding: 2px 8px }",
+              "replace": ".pill { background: #ffe08a; color: #5c4a00; padding: 2px 8px }"
+            }
+          ],
+          "hidesMore": false,
+          "refused": [],
+          "html": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Orders</title>\n<style>\nbody { font: 16px/1.5 system-ui, sans-serif; margin: 24px; color: #222; background: #fff }\n.pill { background: #ffe08a; color: #5c4a00; padding: 2px 8px }\n.row-actions button { width: 32px; height: 32px }\n</style>\n</head>\n<body>\n<h1>Orders</h1>\n<table>\n  <tr><th>Order</th><th>Customer</th><th>Status</th><th>Actions</th></tr>\n  <tr><td>1042</td><td>R. Okafor</td><td><span class=\"pill\">Waiting</span></td>\n    <td class=\"row-actions\"><button class=\"edit\" aria-label=\"Edit\"><i class=\"ico-pencil\"></i></button> <button class=\"del\" aria-label=\"Delete\"><i class=\"ico-trash\"></i></button></td></tr>\n  <tr><td>1043</td><td>L. Moreau</td><td><span class=\"pill\">Waiting</span></td>\n    <td class=\"row-actions\"><button class=\"edit\" aria-label=\"Edit\"><i class=\"ico-pencil\"></i></button> <button class=\"del\" aria-label=\"Delete\"><i class=\"ico-trash\"></i></button></td></tr>\n</table>\n<p>Show <select name=\"per-page\"><option>20</option><option>50</option></select> orders</p>\n</body>\n</html>\n",
+          "report": {
+            "issues": [
+              {
+                "rule": "select-name",
+                "help": "Select element must have an accessible name",
+                "impact": "critical",
+                "wcag": [
+                  "4.1.2"
+                ],
+                "elements": [
+                  {
+                    "selector": "select",
+                    "html": "<select name=\"per-page\"><option>20</option><option>50</option></select>",
+                    "problem": "Element does not have an implicit (wrapped) <label>; Element does not have an explicit <label>; aria-label attribute does not exist or is empty; aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty; Element has no title attribute; Element's default semantics were not overridden with role=\"none\" or role=\"presentation\""
+                  }
+                ]
+              }
+            ],
+            "outline": "- heading \"Orders\" [level=1]\n- table:\n  - rowgroup:\n    - row \"Order Customer Status Actions\":\n      - columnheader \"Order\"\n      - columnheader \"Customer\"\n      - columnheader \"Status\"\n      - columnheader \"Actions\"\n    - row \"1042 R. Okafor Waiting Edit Delete\":\n      - cell \"1042\"\n      - cell \"R. Okafor\"\n      - cell \"Waiting\"\n      - cell \"Edit Delete\":\n        - button \"Edit\"\n        - button \"Delete\"\n    - row \"1043 L. Moreau Waiting Edit Delete\":\n      - cell \"1043\"\n      - cell \"L. Moreau\"\n      - cell \"Waiting\"\n      - cell \"Edit Delete\":\n        - button \"Edit\"\n        - button \"Delete\"\n- paragraph:\n  - text: Show\n  - combobox:\n    - option \"20\" [selected]\n    - option \"50\"\n  - text: orders",
+            "facts": {
+              "text": "Orders\nOrder\tCustomer\tStatus\tActions\n1042\tR. Okafor\tWaiting\t \n1043\tL. Moreau\tWaiting\t \n\nShow \n20\n50\n orders",
+              "controls": 5,
+              "images": 0,
+              "scripts": 0,
+              "hidden": 0,
+              "outsideStyles": 0
+            }
+          },
+          "passed": true
+        }
+      ]
+    },
+    {
+      "rule": "select-name",
+      "passed": true,
+      "seconds": 42.2566209,
+      "attempts": [
+        {
+          "number": 1,
+          "explanation": "The <select> element lacks an accessible name. I added an aria-label attribute with the text 'Show' to describe the purpose of the control, matching the surrounding text.",
+          "edits": [
+            {
+              "find": "<p>Show <select name=\"per-page\"><option>20</option><option>50</option></select> orders</p>",
+              "replace": "<p>Show <select name=\"per-page\" aria-label=\"Show\"><option>20</option><option>50</option></select> orders</p>"
+            }
+          ],
+          "hidesMore": false,
+          "refused": [],
+          "html": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Orders</title>\n<style>\nbody { font: 16px/1.5 system-ui, sans-serif; margin: 24px; color: #222; background: #fff }\n.pill { background: #ffe08a; color: #5c4a00; padding: 2px 8px }\n.row-actions button { width: 32px; height: 32px }\n</style>\n</head>\n<body>\n<h1>Orders</h1>\n<table>\n  <tr><th>Order</th><th>Customer</th><th>Status</th><th>Actions</th></tr>\n  <tr><td>1042</td><td>R. Okafor</td><td><span class=\"pill\">Waiting</span></td>\n    <td class=\"row-actions\"><button class=\"edit\" aria-label=\"Edit\"><i class=\"ico-pencil\"></i></button> <button class=\"del\" aria-label=\"Delete\"><i class=\"ico-trash\"></i></button></td></tr>\n  <tr><td>1043</td><td>L. Moreau</td><td><span class=\"pill\">Waiting</span></td>\n    <td class=\"row-actions\"><button class=\"edit\" aria-label=\"Edit\"><i class=\"ico-pencil\"></i></button> <button class=\"del\" aria-label=\"Delete\"><i class=\"ico-trash\"></i></button></td></tr>\n</table>\n<p>Show <select name=\"per-page\" aria-label=\"Show\"><option>20</option><option>50</option></select> orders</p>\n</body>\n</html>\n",
+          "report": {
+            "issues": [],
+            "outline": "- heading \"Orders\" [level=1]\n- table:\n  - rowgroup:\n    - row \"Order Customer Status Actions\":\n      - columnheader \"Order\"\n      - columnheader \"Customer\"\n      - columnheader \"Status\"\n      - columnheader \"Actions\"\n    - row \"1042 R. Okafor Waiting Edit Delete\":\n      - cell \"1042\"\n      - cell \"R. Okafor\"\n      - cell \"Waiting\"\n      - cell \"Edit Delete\":\n        - button \"Edit\"\n        - button \"Delete\"\n    - row \"1043 L. Moreau Waiting Edit Delete\":\n      - cell \"1043\"\n      - cell \"L. Moreau\"\n      - cell \"Waiting\"\n      - cell \"Edit Delete\":\n        - button \"Edit\"\n        - button \"Delete\"\n- paragraph:\n  - text: Show\n  - combobox \"Show\":\n    - option \"20\" [selected]\n    - option \"50\"\n  - text: orders",
+            "facts": {
+              "text": "Orders\nOrder\tCustomer\tStatus\tActions\n1042\tR. Okafor\tWaiting\t \n1043\tL. Moreau\tWaiting\t \n\nShow \n20\n50\n orders",
+              "controls": 5,
+              "images": 0,
+              "scripts": 0,
+              "hidden": 0,
+              "outsideStyles": 0
+            }
+          },
+          "passed": true
+        }
+      ]
+    }
+  ],
+  "html": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Orders</title>\n<style>\nbody { font: 16px/1.5 system-ui, sans-serif; margin: 24px; color: #222; background: #fff }\n.pill { background: #ffe08a; color: #5c4a00; padding: 2px 8px }\n.row-actions button { width: 32px; height: 32px }\n</style>\n</head>\n<body>\n<h1>Orders</h1>\n<table>\n  <tr><th>Order</th><th>Customer</th><th>Status</th><th>Actions</th></tr>\n  <tr><td>1042</td><td>R. Okafor</td><td><span class=\"pill\">Waiting</span></td>\n    <td class=\"row-actions\"><button class=\"edit\" aria-label=\"Edit\"><i class=\"ico-pencil\"></i></button> <button class=\"del\" aria-label=\"Delete\"><i class=\"ico-trash\"></i></button></td></tr>\n  <tr><td>1043</td><td>L. Moreau</td><td><span class=\"pill\">Waiting</span></td>\n    <td class=\"row-actions\"><button class=\"edit\" aria-label=\"Edit\"><i class=\"ico-pencil\"></i></button> <button class=\"del\" aria-label=\"Delete\"><i class=\"ico-trash\"></i></button></td></tr>\n</table>\n<p>Show <select name=\"per-page\" aria-label=\"Show\"><option>20</option><option>50</option></select> orders</p>\n</body>\n</html>\n"
+}

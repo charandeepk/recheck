@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Book a visit</title>
+<style>
+body { font: 16px/1.5 system-ui, sans-serif; margin: 24px; color: #222; background: #fff }
+.hint { color: #a8a8a8 }
+button { background: #7db8f0; color: #fff; border: 0; padding: 10px 16px }
+</style>
+</head>
+<body>
+<h1>Book a visit</h1>
+<form>
+  <p>Full name <input type="text" name="fullname"></p>
+  <p>Phone number <input type="tel" name="phone"></p>
+  <p>Clinic
+    <select name="clinic"><option>North Street</option><option>Riverside</option></select>
+  </p>
+  <p class="hint">We only call about this visit.</p>
+  <button>Request visit</button>
+</form>
+</body>
+</html>

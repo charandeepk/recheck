@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Orders</title>
+<style>
+body { font: 16px/1.5 system-ui, sans-serif; margin: 24px; color: #222; background: #fff }
+.pill { background: #ffe08a; color: #d9a400; padding: 2px 8px }
+.row-actions button { width: 32px; height: 32px }
+</style>
+</head>
+<body>
+<h1>Orders</h1>
+<table>
+  <tr><th>Order</th><th>Customer</th><th>Status</th><th>Actions</th></tr>
+  <tr><td>1042</td><td>R. Okafor</td><td><span class="pill">Waiting</span></td>
+    <td class="row-actions"><button class="edit"><i class="ico-pencil"></i></button> <button class="del"><i class="ico-trash"></i></button></td></tr>
+  <tr><td>1043</td><td>L. Moreau</td><td><span class="pill">Waiting</span></td>
+    <td class="row-actions"><button class="edit"><i class="ico-pencil"></i></button> <button class="del"><i class="ico-trash"></i></button></td></tr>
+</table>
+<p>Show <select name="per-page"><option>20</option><option>50</option></select> orders</p>
+</body>
+</html>

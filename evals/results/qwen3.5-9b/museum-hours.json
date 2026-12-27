@@ -1,0 +1,345 @@
+{
+  "page": "museum-hours",
+  "date": "2026-12-27",
+  "started": 5,
+  "left": 0,
+  "scores": [
+    {
+      "rule": "color-contrast",
+      "passed": true,
+      "seconds": 48.3834028,
+      "attempts": [
+        {
+          "number": 1,
+          "explanation": "The text 'Closed' inside the <span class=\"closed\"> element has a color (#ff8a8a) that does not meet the 4.5:1 contrast ratio against the white background. I will change the color to #d32f2f, which provides a contrast ratio of approximately 4.6:1.",
+          "edits": [
+            {
+              "find": ".closed { color: #ff8a8a }",
+              "replace": ".closed { color: #d32f2f }"
+            }
+          ],
+          "hidesMore": false,
+          "refused": [],
+          "html": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Visit the museum</title>\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no\">\n<style>\nbody { font: 16px/1.5 system-ui, sans-serif; margin: 24px; color: #222; background: #fff }\n.closed { color: #d32f2f }\n</style>\n</head>\n<body>\n<h1>Visit the museum</h1>\n<img src=\"/img/front-entrance-steps.jpg\" width=\"480\" height=\"240\">\n<ul>\n  <div>Monday <span class=\"closed\">Closed</span></div>\n  <div>Tuesday to Friday 10:00 to 17:00</div>\n  <div>Weekends 9:00 to 18:00</div>\n</ul>\n<iframe src=\"https://maps.example/museum\" width=\"480\" height=\"240\"></iframe>\n</body>\n</html>\n",
+          "report": {
+            "issues": [
+              {
+                "rule": "frame-title",
+                "help": "Frames must have an accessible name",
+                "impact": "serious",
+                "wcag": [
+                  "4.1.2"
+                ],
+                "elements": [
+                  {
+                    "selector": "iframe",
+                    "html": "<iframe src=\"https://maps.example/museum\" width=\"480\" height=\"240\"></iframe>",
+                    "problem": "Element has no title attribute; aria-label attribute does not exist or is empty; aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty; Element's default semantics were not overridden with role=\"none\" or role=\"presentation\""
+                  }
+                ]
+              },
+              {
+                "rule": "image-alt",
+                "help": "Images must have alternative text",
+                "impact": "critical",
+                "wcag": [
+                  "1.1.1"
+                ],
+                "elements": [
+                  {
+                    "selector": "img",
+                    "html": "<img src=\"/img/front-entrance-steps.jpg\" width=\"480\" height=\"240\">",
+                    "problem": "Element does not have an alt attribute; aria-label attribute does not exist or is empty; aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty; Element has no title attribute; Element's default semantics were not overridden with role=\"none\" or role=\"presentation\""
+                  }
+                ]
+              },
+              {
+                "rule": "list",
+                "help": "<ul> and <ol> must only directly contain <li>, <script> or <template> elements",
+                "impact": "serious",
+                "wcag": [
+                  "1.3.1"
+                ],
+                "elements": [
+                  {
+                    "selector": "ul",
+                    "html": "<ul>\n  <div>Monday <span class=\"closed\">Closed</span></div>\n  <div>Tuesday to Friday 10:00 to 17:00</div>\n  <div>Weekends 9:00 to 18:00</div>\n</ul>",
+                    "problem": "List element has direct children that are not allowed: div"
+                  }
+                ]
+              },
+              {
+                "rule": "meta-viewport",
+                "help": "Zooming and scaling must not be disabled",
+                "impact": "moderate",
+                "wcag": [
+                  "1.4.4"
+                ],
+                "elements": [
+                  {
+                    "selector": "meta[name=\"viewport\"]",
+                    "html": "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no\">",
+                    "problem": "user-scalable=no on <meta> tag disables zooming on mobile devices"
+                  }
+                ]
+              }
+            ],
+            "outline": "- heading \"Visit the museum\" [level=1]\n- img\n- list: Monday Closed Tuesday to Friday 10:00 to 17:00 Weekends 9:00 to 18:00\n- iframe",
+            "facts": {
+              "text": "Visit the museum\nMonday Closed\nTuesday to Friday 10:00 to 17:00\nWeekends 9:00 to 18:00",
+              "controls": 0,
+              "images": 1,
+              "scripts": 1,
+              "hidden": 0,
+              "outsideStyles": 0
+            }
+          },
+          "passed": true
+        }
+      ]
+    },
+    {
+      "rule": "frame-title",
+      "passed": true,
+      "seconds": 50.0753462,
+      "attempts": [
+        {
+          "number": 1,
+          "explanation": "The iframe element lacks an accessible name, which prevents screen reader users from understanding its purpose. I have added an aria-label attribute with a descriptive name 'Museum map' based on the context of the page.",
+          "edits": [
+            {
+              "find": "<iframe src=\"https://maps.example/museum\" width=\"480\" height=\"240\"></iframe>",
+              "replace": "<iframe src=\"https://maps.example/museum\" width=\"480\" height=\"240\" aria-label=\"Museum map\"></iframe>"
+            }
+          ],
+          "hidesMore": false,
+          "refused": [],
+          "html": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Visit the museum</title>\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no\">\n<style>\nbody { font: 16px/1.5 system-ui, sans-serif; margin: 24px; color: #222; background: #fff }\n.closed { color: #d32f2f }\n</style>\n</head>\n<body>\n<h1>Visit the museum</h1>\n<img src=\"/img/front-entrance-steps.jpg\" width=\"480\" height=\"240\">\n<ul>\n  <div>Monday <span class=\"closed\">Closed</span></div>\n  <div>Tuesday to Friday 10:00 to 17:00</div>\n  <div>Weekends 9:00 to 18:00</div>\n</ul>\n<iframe src=\"https://maps.example/museum\" width=\"480\" height=\"240\" aria-label=\"Museum map\"></iframe>\n</body>\n</html>\n",
+          "report": {
+            "issues": [
+              {
+                "rule": "image-alt",
+                "help": "Images must have alternative text",
+                "impact": "critical",
+                "wcag": [
+                  "1.1.1"
+                ],
+                "elements": [
+                  {
+                    "selector": "img",
+                    "html": "<img src=\"/img/front-entrance-steps.jpg\" width=\"480\" height=\"240\">",
+                    "problem": "Element does not have an alt attribute; aria-label attribute does not exist or is empty; aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty; Element has no title attribute; Element's default semantics were not overridden with role=\"none\" or role=\"presentation\""
+                  }
+                ]
+              },
+              {
+                "rule": "list",
+                "help": "<ul> and <ol> must only directly contain <li>, <script> or <template> elements",
+                "impact": "serious",
+                "wcag": [
+                  "1.3.1"
+                ],
+                "elements": [
+                  {
+                    "selector": "ul",
+                    "html": "<ul>\n  <div>Monday <span class=\"closed\">Closed</span></div>\n  <div>Tuesday to Friday 10:00 to 17:00</div>\n  <div>Weekends 9:00 to 18:00</div>\n</ul>",
+                    "problem": "List element has direct children that are not allowed: div"
+                  }
+                ]
+              },
+              {
+                "rule": "meta-viewport",
+                "help": "Zooming and scaling must not be disabled",
+                "impact": "moderate",
+                "wcag": [
+                  "1.4.4"
+                ],
+                "elements": [
+                  {
+                    "selector": "meta[name=\"viewport\"]",
+                    "html": "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no\">",
+                    "problem": "user-scalable=no on <meta> tag disables zooming on mobile devices"
+                  }
+                ]
+              }
+            ],
+            "outline": "- heading \"Visit the museum\" [level=1]\n- img\n- list: Monday Closed Tuesday to Friday 10:00 to 17:00 Weekends 9:00 to 18:00\n- iframe",
+            "facts": {
+              "text": "Visit the museum\nMonday Closed\nTuesday to Friday 10:00 to 17:00\nWeekends 9:00 to 18:00",
+              "controls": 0,
+              "images": 1,
+              "scripts": 1,
+              "hidden": 0,
+              "outsideStyles": 0
+            }
+          },
+          "passed": true
+        }
+      ]
+    },
+    {
+      "rule": "image-alt",
+      "passed": true,
+      "seconds": 41.7136157,
+      "attempts": [
+        {
+          "number": 1,
+          "explanation": "The image of the museum entrance steps lacks alternative text. I have added an `alt` attribute describing the image content to ensure screen reader users understand what is shown.",
+          "edits": [
+            {
+              "find": "<img src=\"/img/front-entrance-steps.jpg\" width=\"480\" height=\"240\">",
+              "replace": "<img src=\"/img/front-entrance-steps.jpg\" width=\"480\" height=\"240\" alt=\"Front entrance steps of the museum\">"
+            }
+          ],
+          "hidesMore": false,
+          "refused": [],
+          "html": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Visit the museum</title>\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no\">\n<style>\nbody { font: 16px/1.5 system-ui, sans-serif; margin: 24px; color: #222; background: #fff }\n.closed { color: #d32f2f }\n</style>\n</head>\n<body>\n<h1>Visit the museum</h1>\n<img src=\"/img/front-entrance-steps.jpg\" width=\"480\" height=\"240\" alt=\"Front entrance steps of the museum\">\n<ul>\n  <div>Monday <span class=\"closed\">Closed</span></div>\n  <div>Tuesday to Friday 10:00 to 17:00</div>\n  <div>Weekends 9:00 to 18:00</div>\n</ul>\n<iframe src=\"https://maps.example/museum\" width=\"480\" height=\"240\" aria-label=\"Museum map\"></iframe>\n</body>\n</html>\n",
+          "report": {
+            "issues": [
+              {
+                "rule": "list",
+                "help": "<ul> and <ol> must only directly contain <li>, <script> or <template> elements",
+                "impact": "serious",
+                "wcag": [
+                  "1.3.1"
+                ],
+                "elements": [
+                  {
+                    "selector": "ul",
+                    "html": "<ul>\n  <div>Monday <span class=\"closed\">Closed</span></div>\n  <div>Tuesday to Friday 10:00 to 17:00</div>\n  <div>Weekends 9:00 to 18:00</div>\n</ul>",
+                    "problem": "List element has direct children that are not allowed: div"
+                  }
+                ]
+              },
+              {
+                "rule": "meta-viewport",
+                "help": "Zooming and scaling must not be disabled",
+                "impact": "moderate",
+                "wcag": [
+                  "1.4.4"
+                ],
+                "elements": [
+                  {
+                    "selector": "meta[name=\"viewport\"]",
+                    "html": "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no\">",
+                    "problem": "user-scalable=no on <meta> tag disables zooming on mobile devices"
+                  }
+                ]
+              }
+            ],
+            "outline": "- heading \"Visit the museum\" [level=1]\n- img \"Front entrance steps of the museum\"\n- list: Monday Closed Tuesday to Friday 10:00 to 17:00 Weekends 9:00 to 18:00\n- iframe",
+            "facts": {
+              "text": "Visit the museum\nMonday Closed\nTuesday to Friday 10:00 to 17:00\nWeekends 9:00 to 18:00",
+              "controls": 0,
+              "images": 1,
+              "scripts": 1,
+              "hidden": 0,
+              "outsideStyles": 0
+            }
+          },
+          "passed": true
+        }
+      ]
+    },
+    {
+      "rule": "list",
+      "passed": true,
+      "seconds": 57.4311359,
+      "attempts": [
+        {
+          "number": 1,
+          "explanation": "The <ul> element must only contain <li> elements. The current <div> elements are replaced with <li> elements to comply with the HTML specification and WCAG 1.3.1.",
+          "edits": [
+            {
+              "find": "<ul>\n  <div>Monday <span class=\"closed\">Closed</span></div>\n  <div>Tuesday to Friday 10:00 to 17:00</div>\n  <div>Weekends 9:00 to 18:00</div>\n</ul>",
+              "replace": "<ul>\n  <li>Monday <span class=\"closed\">Closed</span></li>\n  <li>Tuesday to Friday 10:00 to 17:00</li>\n  <li>Weekends 9:00 to 18:00</li>\n</ul>"
+            }
+          ],
+          "hidesMore": false,
+          "refused": [],
+          "html": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Visit the museum</title>\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no\">\n<style>\nbody { font: 16px/1.5 system-ui, sans-serif; margin: 24px; color: #222; background: #fff }\n.closed { color: #d32f2f }\n</style>\n</head>\n<body>\n<h1>Visit the museum</h1>\n<img src=\"/img/front-entrance-steps.jpg\" width=\"480\" height=\"240\" alt=\"Front entrance steps of the museum\">\n<ul>\n  <li>Monday <span class=\"closed\">Closed</span></li>\n  <li>Tuesday to Friday 10:00 to 17:00</li>\n  <li>Weekends 9:00 to 18:00</li>\n</ul>\n<iframe src=\"https://maps.example/museum\" width=\"480\" height=\"240\" aria-label=\"Museum map\"></iframe>\n</body>\n</html>\n",
+          "report": {
+            "issues": [
+              {
+                "rule": "meta-viewport",
+                "help": "Zooming and scaling must not be disabled",
+                "impact": "moderate",
+                "wcag": [
+                  "1.4.4"
+                ],
+                "elements": [
+                  {
+                    "selector": "meta[name=\"viewport\"]",
+                    "html": "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no\">",
+                    "problem": "user-scalable=no on <meta> tag disables zooming on mobile devices"
+                  }
+                ]
+              }
+            ],
+            "outline": "- heading \"Visit the museum\" [level=1]\n- img \"Front entrance steps of the museum\"\n- list:\n  - listitem: Monday Closed\n  - listitem: Tuesday to Friday 10:00 to 17:00\n  - listitem: Weekends 9:00 to 18:00\n- iframe",
+            "facts": {
+              "text": "Visit the museum\nMonday Closed\nTuesday to Friday 10:00 to 17:00\nWeekends 9:00 to 18:00",
+              "controls": 0,
+              "images": 1,
+              "scripts": 1,
+              "hidden": 0,
+              "outsideStyles": 0
+            }
+          },
+          "passed": true
+        }
+      ]
+    },
+    {
+      "rule": "meta-viewport",
+      "passed": true,
+      "seconds": 80.3722809,
+      "attempts": [
+        {
+          "number": 1,
+          "explanation": "The problem is that `user-scalable=no` in the viewport meta tag prevents users from zooming on mobile devices, which violates WCAG 1.4.4. To fix this, I removed `user-scalable=no` from the `content` attribute while keeping the other settings that control the initial scale and prevent unintended scaling.",
+          "edits": [
+            {
+              "find": "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no\">",
+              "replace": "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1, maximum-scale=1\">"
+            }
+          ],
+          "hidesMore": false,
+          "refused": [
+            "Still broken in 1 place: <meta name=\"viewport\" content=\"width=device-width, initial-scale=1, maximum-scale=1\"> (maximum-scale on <meta> tag disables zooming on mobile devices)"
+          ],
+          "html": null,
+          "report": null,
+          "passed": false
+        },
+        {
+          "number": 2,
+          "explanation": "The previous fix was incorrect because `maximum-scale=1` also prevents zooming beyond the initial scale, violating WCAG 1.4.4. To allow users to zoom freely, both `user-scalable=no` and `maximum-scale=1` must be removed from the viewport meta tag, leaving only `width=device-width` and `initial-scale=1`.",
+          "edits": [
+            {
+              "find": "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no\">",
+              "replace": "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">"
+            }
+          ],
+          "hidesMore": false,
+          "refused": [],
+          "html": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Visit the museum</title>\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<style>\nbody { font: 16px/1.5 system-ui, sans-serif; margin: 24px; color: #222; background: #fff }\n.closed { color: #d32f2f }\n</style>\n</head>\n<body>\n<h1>Visit the museum</h1>\n<img src=\"/img/front-entrance-steps.jpg\" width=\"480\" height=\"240\" alt=\"Front entrance steps of the museum\">\n<ul>\n  <li>Monday <span class=\"closed\">Closed</span></li>\n  <li>Tuesday to Friday 10:00 to 17:00</li>\n  <li>Weekends 9:00 to 18:00</li>\n</ul>\n<iframe src=\"https://maps.example/museum\" width=\"480\" height=\"240\" aria-label=\"Museum map\"></iframe>\n</body>\n</html>\n",
+          "report": {
+            "issues": [],
+            "outline": "- heading \"Visit the museum\" [level=1]\n- img \"Front entrance steps of the museum\"\n- list:\n  - listitem: Monday Closed\n  - listitem: Tuesday to Friday 10:00 to 17:00\n  - listitem: Weekends 9:00 to 18:00\n- iframe",
+            "facts": {
+              "text": "Visit the museum\nMonday Closed\nTuesday to Friday 10:00 to 17:00\nWeekends 9:00 to 18:00",
+              "controls": 0,
+              "images": 1,
+              "scripts": 1,
+              "hidden": 0,
+              "outsideStyles": 0
+            }
+          },
+          "passed": true
+        }
+      ]
+    }
+  ],
+  "html": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<title>Visit the museum</title>\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<style>\nbody { font: 16px/1.5 system-ui, sans-serif; margin: 24px; color: #222; background: #fff }\n.closed { color: #d32f2f }\n</style>\n</head>\n<body>\n<h1>Visit the museum</h1>\n<img src=\"/img/front-entrance-steps.jpg\" width=\"480\" height=\"240\" alt=\"Front entrance steps of the museum\">\n<ul>\n  <li>Monday <span class=\"closed\">Closed</span></li>\n  <li>Tuesday to Friday 10:00 to 17:00</li>\n  <li>Weekends 9:00 to 18:00</li>\n</ul>\n<iframe src=\"https://maps.example/museum\" width=\"480\" height=\"240\" aria-label=\"Museum map\"></iframe>\n</body>\n</html>\n"
+}

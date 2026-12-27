@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Sign in</title>
+<style>
+body { font: 16px/1.5 system-ui, sans-serif; margin: 24px; color: #222; background: #fff }
+.err { color: #ff9d9d }
+.help { font-size: 13px; color: #aab }
+</style>
+</head>
+<body>
+<h1>Sign in</h1>
+<p class="err" id="msg">Your password was not right.</p>
+<form>
+  <div>Customer number</div><input type="text" name="customer" inputmode="numeric" aria-describedby="msg" aria-invalid="yes">
+  <div>Password</div><input type="password" name="password">
+  <span role="checkbox" tabindex="0">Remember me on this device</span>
+  <button>Sign in</button>
+</form>
+<a class="help" href="/help">Forgotten your password?</a>
+</body>
+</html>
