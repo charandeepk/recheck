@@ -35,10 +35,21 @@ app.MapMcp("/mcp");
 var api = app.MapGroup("/api");
 api.MapGet("/status", (IServiceProvider provider) => new { ai = provider.GetService<IChatClient>() is not null, maxLength = Limits.PageLength });
 
+api.MapPost("/open", async (OpenRequest input, Outside outside, IChecker checker, CancellationToken stop) =>
+{
+    if (string.IsNullOrWhiteSpace(input.Address) || input.Address.Length > 2000) return Results.Problem("Type a web address first.", statusCode: 400);
+    try
+    {
+        var page = await outside.OpenAsync(input.Address, stop);
+        return Results.Ok(new { page.Address, page.Html, report = await checker.CheckAsync(page.Html, page.Address, stop) });
+    }
+    catch (OutsideException e) { return Results.Problem(e.Message, statusCode: 422); }
+});
+
 api.MapPost("/check", async (CheckRequest input, IChecker checker, CancellationToken stop) =>
     Limits.Problem(input.Html) is { } problem
         ? Results.Problem(problem, statusCode: 400)
-        : Results.Ok(await checker.CheckAsync(input.Html!, stop)));
+        : Results.Ok(await checker.CheckAsync(input.Html!, Address(input.Address), stop)));
 
 // Sends each attempt the moment it has been tested, so people can watch the loop work.
 api.MapPost("/fix", (FixRequest input, IServiceProvider provider, ILogger<Fixer> log, CancellationToken stop) =>
@@ -47,14 +58,18 @@ api.MapPost("/fix", (FixRequest input, IServiceProvider provider, ILogger<Fixer>
     if (string.IsNullOrWhiteSpace(input.Rule)) return Results.Problem("Say which rule to fix.", statusCode: 400);
     if (input.Note?.Length > 500) return Results.Problem("Keep the note under 500 characters.", statusCode: 400);
     if (provider.GetService<Fixer>() is not { } fixer) return Results.Problem("No AI model is connected to this server yet.", statusCode: 503);
-    return Results.ServerSentEvents(Stream(fixer.FixAsync(input.Html!, input.Rule, input.Note, stop), log, stop));
+    return Results.ServerSentEvents(Stream(fixer.FixAsync(input.Html!, input.Rule, Address(input.Address), input.Note, stop), log, stop));
 });
 
 await app.RunAsync();
 return 0;
 
+static string? Address(string? address) =>
+    Uri.TryCreate(address, UriKind.Absolute, out var uri) && uri.Scheme is "http" or "https" ? uri.AbsoluteUri : null;
+
 static async IAsyncEnumerable<SseItem<object>> Stream(IAsyncEnumerable<Attempt> attempts, ILogger log, [EnumeratorCancellation] CancellationToken stop)
 {
+    yield return new(new { }, "started"); // proxies give up on a server that stays silent for long
     await using var each = attempts.GetAsyncEnumerator(stop);
     while (true)
     {
@@ -66,7 +81,13 @@ static async IAsyncEnumerable<SseItem<object>> Stream(IAsyncEnumerable<Attempt> 
         catch (Exception e) when (e is not OperationCanceledException)
         {
             log.LogError(e, "A fix stopped early");
-            error = e is ClientResultException { Status: 429 } ? "The free AI limit is used up for now. Try again later." : "The AI model couldn't be reached.";
+            error = e switch
+            {
+                ClientResultException { Status: 429 } => "The free AI limit is used up for now. Try again in a few minutes.",
+                ClientResultException { Status: 413 } => "This part of the page is too big for the AI's free plan.",
+                ClientResultException or HttpRequestException => "The AI model couldn't be reached.",
+                _ => "The page couldn't be checked again.",
+            };
         }
         if (error is not null)
         {
@@ -77,6 +98,7 @@ static async IAsyncEnumerable<SseItem<object>> Stream(IAsyncEnumerable<Attempt> 
     }
 }
 
-record CheckRequest(string? Html);
-record FixRequest(string? Html, string? Rule, string? Note);
+record OpenRequest(string? Address);
+record CheckRequest(string? Html, string? Address);
+record FixRequest(string? Html, string? Rule, string? Address, string? Note);
 public partial class Program;

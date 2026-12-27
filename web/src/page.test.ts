@@ -1,7 +1,7 @@
 import { expect, test } from 'vitest';
 import concert from './data/concert.json';
-import { applyEdits, contrast, splitEdit, spoken, spokenChanges } from './page';
-import { openRecording, proposed, reduce } from './review';
+import { applyEdits, contrast, splitEdit, spoken, spokenChanges, withBase } from './page';
+import { openLive, openRecording, proposed, reduce } from './review';
 import type { Recording } from './types';
 
 test('an edit fits only when its text is there exactly once', () => {
@@ -35,4 +35,24 @@ test('approving every recorded fix gives the page that was tested, and undo goes
   const passed = Object.values(concert.fixes as unknown as Recording['fixes']).map(a => a.at(-1)!).filter(a => a.passed);
   expect(review.html).toBe(passed.at(-1)!.html);
   expect(reduce(review, { type: 'undo' })!.html).not.toBe(review.html);
+});
+
+test('a big problem stays open until every place is fixed', () => {
+  const report = (places: number) => ({
+    issues: places ? [{ rule: 'r', help: '', impact: '', wcag: [], elements: Array.from({ length: places }, () => ({ selector: '', html: '', problem: '' })) }] : [],
+    outline: '', facts: { text: '', scripts: 0, outsideStyles: 0 },
+  });
+  const fix = (find: string, replace: string, left: number) =>
+    ({ number: 1, explanation: '', edits: [{ find, replace }], hidesMore: false, refused: [], passed: true, html: replace, report: report(left) });
+  const approve = (review: ReturnType<typeof reduce>, attempt: ReturnType<typeof fix>) =>
+    reduce(reduce(reduce(review, { type: 'ask', rule: 'r' }), { type: 'attempt', rule: 'r', attempt }), { type: 'approve' })!;
+
+  const first = approve(openLive('one', report(7)), fix('one', 'two', 2));
+  expect(first).toMatchObject({ html: 'two', decisions: {}, suggestions: {} });
+  expect(approve(first, fix('two', 'three', 0))).toMatchObject({ html: 'three', decisions: { r: 'approved' } });
+});
+
+test('a copied page is told where its files are', () => {
+  expect(withBase('<head lang="en"><title>', 'https://a.example/?b="1"&c')).toBe('<head lang="en"><base href="https://a.example/?b=&quot;1&quot;&amp;c"><title>');
+  expect(withBase('<base href="/x">', 'https://a.example/')).toBe('<base href="/x">');
 });

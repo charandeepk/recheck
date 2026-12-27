@@ -1,11 +1,13 @@
+using Microsoft.Extensions.Caching.Memory;
 using Microsoft.Extensions.Configuration;
+using Microsoft.Extensions.DependencyInjection;
 using Recheck.Api;
 
 namespace Recheck.Tests;
 
 public sealed class Browser : IAsyncDisposable
 {
-    public Checker Checker { get; } = new(new ConfigurationBuilder().AddEnvironmentVariables().Build());
+    public Checker Checker { get; } = new(new ConfigurationBuilder().AddEnvironmentVariables().Build(), new MemoryCache(new MemoryCacheOptions()), new ServiceCollection().BuildServiceProvider());
     public ValueTask DisposeAsync() => Checker.DisposeAsync();
 }
 

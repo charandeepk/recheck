@@ -64,6 +64,13 @@ export function highlighted(html: string, elements: Element[]) {
   return `${html}<style>${marks.replaceAll('</', '')}</style>`;
 }
 
+/** Lets a copied page find its own pictures and style sheets. */
+export function withBase(html: string, address: string) {
+  if (!address || /<base\s[^>]*href/i.test(html)) return html;
+  const base = `<base href="${address.replaceAll('&', '&amp;').replaceAll('"', '&quot;')}">`;
+  return /<head[^>]*>/i.test(html) ? html.replace(/<head[^>]*>/i, head => head + base) : base + html;
+}
+
 /** Each recorded fix was made on top of the ones before it, so each gets the outline of the last one that passed. */
 export function recordedSuggestions({ report, fixes }: Recording): Record<string, Suggestion> {
   let { outline } = report;

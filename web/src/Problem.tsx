@@ -1,6 +1,6 @@
 import { useState, type RefObject } from 'react';
 import { contrast, splitEdit, spokenChanges } from './page';
-import { proposed, type Review } from './review';
+import { current, proposed, type Review } from './review';
 import type { Attempt, Issue } from './types';
 
 interface Props {
@@ -9,9 +9,11 @@ interface Props {
   onDecide: (type: 'approve' | 'skip' | 'undo') => void; onRestart: () => void;
 }
 
+const batch = 5; // the same as Fixer.MostElements in the API
+
 export function Problem(props: Props) {
   const { review, heading, busy, error, onSelect, onSuggest, onDecide, onRestart } = props;
-  const issue = review.issues.find(i => i.rule === review.selected)!;
+  const issue = current(review, review.issues.find(i => i.rule === review.selected)!);
   const suggestion = review.suggestions[issue.rule];
   const attempts = suggestion?.attempts ?? [];
   const last = attempts.at(-1);
@@ -24,11 +26,12 @@ export function Problem(props: Props) {
   return (
     <section className="problem" aria-label="Problems">
       <ol className="list">
-        {review.issues.map(i => {
+        {review.issues.map(found => {
+          const i = current(review, found);
           const state = review.decisions[i.rule] ?? (solvedElsewhere(review, i) ? 'solved' : 'open');
           return (
             <li key={i.rule}>
-              <button aria-current={i === issue} className={state} onClick={() => onSelect(i.rule)}>
+              <button aria-current={i.rule === issue.rule} className={state} onClick={() => onSelect(i.rule)}>
                 <span>{plain[i.rule]?.title ?? i.help}</span>
                 <small>{{ approved: 'Fixed', skipped: 'Skipped', solved: 'Fixed by another change', open: i.elements.length > 1 ? `${i.elements.length} places` : '1 place' }[state]}</small>
               </button>
@@ -43,7 +46,8 @@ export function Problem(props: Props) {
 
         {!suggestion && !solved && (
           <>
-            <pre tabIndex={0}><code>{issue.elements.map(e => e.html).join('\n')}</code></pre>
+            <pre tabIndex={0}><code>{issue.elements.slice(0, batch).map(e => e.html).join('\n')}</code></pre>
+            {issue.elements.length > batch && <p>These are the first {batch} of {issue.elements.length} places. The AI works on a few at a time, so each fix stays easy to review.</p>}
             <button className="main" disabled={!!busy} onClick={() => onSuggest(issue.rule)}>Suggest a fix</button>
           </>
         )}
@@ -96,7 +100,8 @@ function AttemptView({ attempt, issue, outline }: { attempt: Attempt; issue: Iss
   );
 
   const heard = spokenChanges(outline, attempt.report!.outline);
-  const colours = issue.elements.map(contrast).filter(c => c !== null);
+  const left = attempt.report!.issues.find(i => i.rule === issue.rule)?.elements.length ?? 0;
+  const colours = issue.elements.slice(0, batch).map(contrast).filter(c => c !== null);
   return (
     <li>
       {change}
@@ -109,7 +114,7 @@ function AttemptView({ attempt, issue, outline }: { attempt: Attempt; issue: Iss
       {colours.length > 0 && (
         <ul className="colours">{colours.map((c, i) => <li key={i}><span style={{ background: `linear-gradient(90deg, ${c.text} 50%, ${c.ground} 50%)` }} />Text and background were {c.ratio} to 1 and need {c.needed} to 1</li>)}</ul>
       )}
-      <p className="result pass">Try {attempt.number} passed. The problem is gone and nothing else broke.</p>
+      <p className="result pass">Try {attempt.number} passed. {left ? `Fixed ${issue.elements.length - left} of ${issue.elements.length} places` : 'The problem is gone'} and nothing else broke.</p>
     </li>
   );
 }

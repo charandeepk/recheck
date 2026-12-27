@@ -11,7 +11,7 @@ public class McpTools(IChecker checker)
     public async Task<Issue[]> CheckPage([Description("The full HTML of the page.")] string html, CancellationToken stop)
     {
         Limits.Require(html);
-        return (await checker.CheckAsync(html, stop)).Issues;
+        return (await checker.CheckAsync(html, stop: stop)).Issues;
     }
 
     [McpServerTool(Name = "test_fix", ReadOnly = true), Description("Compares a page before and after a fix. Says whether the rule now passes and whether anything else broke or went missing.")]
@@ -23,7 +23,7 @@ public class McpTools(IChecker checker)
     {
         Limits.Require(before);
         Limits.Require(after);
-        var refused = Judge.Compare(rule, await checker.CheckAsync(before, stop), await checker.CheckAsync(after, stop));
+        var refused = Judge.Compare(rule, await checker.CheckAsync(before, stop: stop), await checker.CheckAsync(after, stop: stop));
         return new(refused.Length == 0, refused);
     }
 }

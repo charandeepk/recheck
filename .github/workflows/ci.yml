@@ -24,3 +24,16 @@ jobs:
       - run: npm ci
       - run: npm test
       - run: npm run build
+  image:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -t recheck .
+      - name: Check a page inside the memory of a small free host
+        run: |
+          docker run -d --name recheck --memory 512m --memory-swap 512m -p 8080:8080 recheck
+          curl --retry 20 --retry-delay 2 --retry-all-errors -fsS localhost:8080/health
+          curl -fsS localhost:8080/api/open -H 'Content-Type: application/json' -d '{"address":"example.com"}' | grep '"issues"'
+          curl -sS localhost:8080/api/open -H 'Content-Type: application/json' -d '{"address":"http://localhost:8080"}' | grep 'public web'
+      - run: docker logs recheck
+        if: always()

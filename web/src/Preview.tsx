@@ -1,6 +1,6 @@
 import { useState } from 'react';
-import { highlighted } from './page';
-import { proposed, type Review } from './review';
+import { highlighted, withBase } from './page';
+import { current, proposed, type Review } from './review';
 
 const views = { original: 'Original', now: 'With approved fixes', next: 'With this fix' };
 
@@ -19,7 +19,7 @@ export function Preview({ review }: { review: Review }) {
           <button key={id} aria-pressed={view === id} disabled={id === 'next' && !next} onClick={() => setPicked(id)}>{views[id]}</button>
         ))}
       </div>
-      <iframe title={`${views[view]}: the page being reviewed`} sandbox="" srcDoc={broken && issue ? highlighted(html, issue.elements) : html} />
+      <iframe title={`${views[view]}: the page being reviewed`} sandbox="" srcDoc={withBase(broken && issue ? highlighted(html, view === 'original' ? issue.elements : current(review, issue).elements) : html, review.address)} />
     </section>
   );
 }

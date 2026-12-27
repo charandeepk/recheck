@@ -6,19 +6,25 @@ namespace Recheck.Api;
 /// </summary>
 public static class Judge
 {
+    /// <param name="listed">The elements the fix was for. Without them, every element that breaks the rule has to be fixed.</param>
+    /// <param name="partly">Accept a fix for only some of them. The rest stay on the list for the next one.</param>
     /// <returns>Why the fix is refused. Empty means it passed.</returns>
-    public static string[] Compare(string rule, PageReport before, PageReport after)
+    public static string[] Compare(string rule, PageReport before, PageReport after, Element[]? listed = null, bool partly = false)
     {
         var reasons = new List<string>();
 
-        if (after.Issues.FirstOrDefault(i => i.Rule == rule) is { } left)
-            reasons.Add($"Still broken in {left.Elements.Length} place{(left.Elements.Length == 1 ? "" : "s")}: {left.Elements[0].Html} ({left.Elements[0].Problem})");
+        var had = Count(before, rule);
+        var expected = partly ? Math.Min(1, had) : listed?.Length ?? had;
+        var left = Count(after, rule) - (had - expected);
+        if (left > 0)
+        {
+            var broken = after.Issues.First(i => i.Rule == rule).Elements;
+            var example = broken.FirstOrDefault(e => listed?.Any(l => l.Selector == e.Selector) == true) ?? broken[0];
+            reasons.Add($"Still broken in {left} place{(left == 1 ? "" : "s")}: {example.Html} ({example.Problem})");
+        }
 
         foreach (var issue in after.Issues.Where(i => i.Rule != rule))
-        {
-            var had = before.Issues.FirstOrDefault(i => i.Rule == issue.Rule)?.Elements.Length ?? 0;
-            if (issue.Elements.Length > had) reasons.Add($"It caused a new problem: {issue.Help} ({issue.Elements[^1].Html})");
-        }
+            if (issue.Elements.Length > Count(before, issue.Rule)) reasons.Add($"It caused a new problem: {issue.Help} ({issue.Elements[^1].Html})");
 
         var lost = MissingWords(before.Facts.Text, after.Facts.Text);
         if (lost.Length > 0) reasons.Add($"Text went missing from the page: {string.Join(' ', lost.Take(12))}");
@@ -30,6 +36,8 @@ public static class Judge
 
     /// <summary>A passing check can't tell whether hiding something was right, so a person is asked.</summary>
     public static bool HidesMore(PageReport before, PageReport after) => after.Facts.Hidden > before.Facts.Hidden;
+
+    static int Count(PageReport report, string rule) => report.Issues.FirstOrDefault(i => i.Rule == rule)?.Elements.Length ?? 0;
 
     static string[] MissingWords(string before, string after)
     {

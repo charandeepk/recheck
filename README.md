@@ -4,11 +4,12 @@ Recheck finds what blocks disabled people on a web page, asks an AI for a fix, a
 
 ## How a fix is made
 
-1. **Check.** `Checker` opens the page in Chromium and tests it with axe-core for WCAG 2.2 A and AA. It also saves the outline a screen reader would get.
-2. **Suggest.** `Fixer` sends the model the page source and one problem. The model answers with small find-and-replace edits, so the rest of your code stays as you wrote it.
-3. **Judge.** The changed page is checked again, and `Judge` compares the two. It refuses a fix if the problem is still there, a new problem appeared, or any text, control or image went missing. No AI is involved in this step.
-4. **Try again.** The reasons go back to the model, up to three tries.
-5. **Approve.** A person sees the code change and what a screen reader now gets, then approves it, skips it or asks for something different.
+1. **Open.** `Outside` fetches the page from its address, or you paste its HTML.
+2. **Check.** `Checker` opens the copy in Chromium and tests it with axe-core for WCAG 2.2 A and AA. It also saves the outline a screen reader would get.
+3. **Suggest.** `Fixer` sends the model one problem and the source around it, up to five places at a time. The model answers with small find-and-replace edits, so the rest of your code stays as you wrote it.
+4. **Judge.** The changed page is checked again, and `Judge` compares the two. It refuses a fix if the problem is still there, a new problem appeared, or any text, control or image went missing. No AI is involved in this step.
+5. **Try again.** The reasons go back to the model, up to three tries.
+6. **Approve.** A person sees the code change and what a screen reader now gets, then approves it, skips it or asks for something different.
 
 | Folder | What it is |
 | --- | --- |
@@ -61,7 +62,7 @@ The pages are small and made up, so real sites will be harder. Finished pages ar
 
 ## Safety
 
-Pages come from strangers. Their scripts never run, and the browser can't reach any network, not even the server it runs on. The text of a page could try to give the model orders, so `Judge` also refuses any fix that adds a script, an event handler or an embedded page. Each visitor gets 20 requests a minute.
+Pages come from strangers. Their scripts never run, and the browser itself can't reach any network. Pages and their style sheets come through `Outside`, which refuses any address inside a private network. It checks the exact IP it is about to connect to, so redirects and changing DNS answers can't get around it. The text of a page could try to give the model orders, so `Judge` also refuses any fix that adds a script, an event handler or an embedded page. Each visitor gets 20 requests a minute.
 
 ## Use it from a coding assistant
 
@@ -69,9 +70,9 @@ The API is also an MCP server at `/mcp`, with two tools: `check_page` and `test_
 
 ## Put it online
 
-- **API:** any host that runs Docker. Set `AI__Endpoint`, `AI__Model` and `AI__Key` in the host's settings. Behind a proxy, set `ASPNETCORE_FORWARDEDHEADERS_ENABLED=true` so limits apply per visitor.
+- **API:** any host that runs Docker. Set `AI__Endpoint`, `AI__Model` and `AI__Key` in the host's settings. The image is tuned for a host with 512 MB of memory. Run it behind a proxy, as such hosts do, because it trusts the visitor address the proxy sends.
 - **Site:** any static host, with `web` as its root folder. Put the API's address in `web/vercel.json`.
 
 ## Limits
 
-Automatic checks miss many barriers. A page that passes still needs trying with a keyboard and a screen reader. Outside styles and pictures don't load, so contrast can be wrong on pages that depend on them.
+Automatic checks miss many barriers. A page that passes still needs trying with a keyboard and a screen reader. Pages that build themselves with scripts, and pages behind a sign-in, can't be checked. Pictures don't load, so contrast over a picture isn't checked, and pasted HTML is checked without its outside style sheets.

@@ -1,7 +1,7 @@
 // These match the records in api/PageReport.cs, api/Edit.cs and api/Fixer.cs.
 export interface Element { selector: string; html: string; problem: string }
 export interface Issue { rule: string; help: string; impact: string; wcag: string[]; elements: Element[] }
-export interface Report { issues: Issue[]; outline: string; facts: { outsideStyles: number } }
+export interface Report { issues: Issue[]; outline: string; facts: { text: string; scripts: number; outsideStyles: number } }
 export interface Edit { find: string; replace: string }
 export interface Attempt {
   number: number; explanation: string; edits: Edit[]; hidesMore: boolean; refused: string[]; passed: boolean;
