@@ -90,7 +90,7 @@ function AttemptView({ attempt, issue, outline }: { attempt: Attempt; issue: Iss
   );
   if (!attempt.passed) return (
     <li>
-      <p className="result fail">Try {attempt.number} was refused. {attempt.refused.map(reason => reason.split(':')[0]).join('. ')}.</p>
+      <p className="result fail">Try {attempt.number} was refused. {attempt.refused.map(reason => `${reason.split(':')[0]!.replace(/\.$/, '')}.`).join(' ')}</p>
       <details>
         <summary>See this try and what the AI was told</summary>
         {change}
@@ -101,7 +101,7 @@ function AttemptView({ attempt, issue, outline }: { attempt: Attempt; issue: Iss
 
   const heard = spokenChanges(outline, attempt.report!.outline);
   const left = attempt.report!.issues.find(i => i.rule === issue.rule)?.elements.length ?? 0;
-  const colours = issue.elements.slice(0, batch).map(contrast).filter(c => c !== null);
+  const colours = issue.elements.slice(0, batch).map(contrast).filter((c, i, all) => c !== null && all.findIndex(o => o?.text === c.text && o.ground === c.ground) === i).filter(c => c !== null);
   return (
     <li>
       {change}
