@@ -58,7 +58,7 @@ code { font: inherit; }
 del { color: #ffb3c4; background: #5a1226; } ins { color: #c4f5d8; background: #0d4a2b; text-decoration: none; }
 .heard { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 24px; }
 dt { font-weight: 700; } .heard dd { color: var(--grey); } .heard div + div dd { color: var(--ink); }
-.colours { display: grid; gap: 6px; } .colours span { display: inline-block; padding: 2px 12px; margin-right: 8px; font-weight: 700; border: 1px solid var(--line); border-radius: 4px; }
+.colours { display: grid; gap: 6px; } .colours span { display: inline-block; width: 56px; height: 26px; margin-right: 10px; vertical-align: middle; border: 1px solid var(--line); border-radius: 4px; }
 .result { padding-left: 32px; position: relative; font-weight: 650; overflow-wrap: anywhere; }
 .result::before { position: absolute; left: 0; top: -3px; font-size: 22px; line-height: 32px; }
 .pass { color: var(--good); } .pass::before { content: '✓' / ''; }

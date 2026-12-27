@@ -107,7 +107,7 @@ function AttemptView({ attempt, issue, outline }: { attempt: Attempt; issue: Iss
         </dl>
       )}
       {colours.length > 0 && (
-        <ul className="colours">{colours.map((c, i) => <li key={i}><span style={{ color: c.text, background: c.ground }}>Aa</span> was {c.ratio} to 1 and needs {c.needed} to 1</li>)}</ul>
+        <ul className="colours">{colours.map((c, i) => <li key={i}><span style={{ background: `linear-gradient(90deg, ${c.text} 50%, ${c.ground} 50%)` }} />Text and background were {c.ratio} to 1 and need {c.needed} to 1</li>)}</ul>
       )}
       <p className="result pass">Try {attempt.number} passed. The problem is gone and nothing else broke.</p>
     </li>
