@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { highlighted, withBase } from './page';
 import { current, proposed, type Review } from './review';
 
-const views = { original: 'Original', now: 'With approved fixes', next: 'With this fix' };
+const views = { original: 'Before', now: 'Fixed so far', next: 'With this fix' };
 
 export function Preview({ review }: { review: Review }) {
   const [picked, setPicked] = useState<keyof typeof views>('now');

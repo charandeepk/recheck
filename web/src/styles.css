@@ -8,18 +8,18 @@
 body { margin: 0; color: var(--ink); background: #fff; font: 17px/1.5 'Atkinson Hyperlegible Next Variable', Verdana, sans-serif; overflow-x: clip; }
 h1, h2, p, ol, ul, dl, dd, pre { margin: 0; padding: 0; }
 ol, ul { list-style: none; }
-h1 { font-size: clamp(32px, 4.6vw, 60px); line-height: 1.04; font-weight: 780; letter-spacing: -.02em; max-width: 19ch; text-wrap: balance; }
-h2 { font-size: 27px; line-height: 1.15; font-weight: 750; }
+h1 { font-size: clamp(32px, 4.6vw, 60px); line-height: 1.04; font-weight: 780; letter-spacing: -.02em; max-width: 20ch; text-wrap: balance; }
+h2, h3 { margin: 0; line-height: 1.15; font-weight: 750; } h2 { font-size: 32px; } h3 { font-size: 25px; }
 :focus-visible { outline: 4px solid #1746d1; outline-offset: 2px; }
-h2:focus { outline: none; }
+h1:focus, h2:focus, h3:focus { outline: none; }
 main { padding: 24px var(--side) 72px; display: grid; gap: 14px; }
 .band { padding: 26px var(--side) 40px; background: var(--yellow); }
 
 header.band { display: grid; gap: 18px; position: relative; padding-bottom: 72px; }
 header.band::after { content: ''; position: absolute; inset: auto 0 0; height: 48px; background: radial-gradient(circle at 12px 12px, #ffe488 0 3px, #e0a800 5px 8px, transparent 8.5px) center / 24px 24px; }
 .name { font-weight: 780; font-size: 21px; }
-header.band > p:last-child { max-width: 62ch; font-size: 19px; }
-@media (min-width: 901px) { header.band { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); column-gap: 56px; align-items: end; } .name { grid-column: 1 / -1; } }
+header.band .pitch { display: grid; gap: 18px; } .pitch p { max-width: 50ch; font-size: 19px; }
+@media (min-width: 901px) { header.band { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 28px 56px; align-items: start; } .name { grid-column: 1 / -1; } }
 
 button { min-height: 44px; padding: 8px 18px; font: inherit; font-weight: 650; color: inherit; background: #fff; border: 2px solid var(--ink); border-radius: 6px; cursor: pointer; }
 button:hover:not(:disabled) { background: var(--pale); }
@@ -29,9 +29,8 @@ button.main:hover:not(:disabled) { background: #3a3935; }
 button.main:disabled { color: var(--grey); background: var(--pale); }
 button.link { padding-inline: 4px; border-color: transparent; text-decoration: underline; text-underline-offset: 4px; }
 .tabs { display: flex; flex-wrap: wrap; gap: 8px; }
-.tabs button[aria-pressed=true], .tabs button[aria-pressed=true]:hover { color: var(--ink); background: var(--yellow); }
+.tabs button[aria-pressed=true], .tabs button[aria-pressed=true]:hover { color: #fff; background: var(--ink); }
 .preview .tabs button { padding-inline: 14px; }
-.preview .tabs button[aria-pressed=true], .preview .tabs button[aria-pressed=true]:hover { color: #fff; background: var(--ink); }
 .source, .wcag { color: var(--grey); font-size: 15px; }
 .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
 
@@ -51,7 +50,7 @@ iframe { width: 100%; height: min(640px, calc(100vh - 96px)); border: 2px solid 
 .detail, .attempts, .attempts > li { display: grid; gap: 14px; }
 .detail > *, .actions { justify-self: start; max-width: 100%; }
 .attempts { justify-self: stretch !important; }
-.detail p:empty, .own p:empty, .attempts:empty, .actions:empty { display: none; }
+.detail p:empty, .start p:empty, .attempts:empty, .actions:empty { display: none; }
 pre { overflow: auto; max-height: 300px; width: 100%; padding: 14px 16px; background: var(--ink); color: #f4f3ef; border-radius: 6px; font: 15px/1.6 'Atkinson Hyperlegible Mono Variable', Consolas, monospace; }
 code { font: inherit; }
 .edit { display: block; } .edit + .edit { margin-top: 12px; }
@@ -68,14 +67,23 @@ summary { min-height: 32px; cursor: pointer; text-decoration: underline; text-un
 .confirm { padding: 12px 16px; background: var(--yellow); border-radius: 6px; }
 .error { font-weight: 650; }
 
-.note, .own, .own form { display: grid; gap: 8px; } label { font-weight: 700; }
+.note, .start, .start form { display: grid; gap: 8px; } label { font-weight: 700; }
 .note { grid-template-columns: minmax(0, 1fr) auto; width: 100%; } .note label { grid-column: 1 / -1; }
 input, textarea { width: 100%; padding: 10px 12px; font: inherit; color: inherit; background: #fff; border: 2px solid var(--ink); border-radius: 6px; }
 textarea { font: 15px/1.5 'Atkinson Hyperlegible Mono Variable', Consolas, monospace; resize: vertical; }
-.own { max-width: 760px; gap: 16px; padding-block: 12px 40px; } .own form { gap: 12px; } .own button { justify-self: start; } .own details { padding: 0; }
+.start { gap: 16px; padding: 22px; background: #fff; border: 2px solid var(--ink); border-radius: 6px; } .start label { font-size: 19px; }
+.row { display: flex; flex-wrap: wrap; gap: 10px; } .row input:not([type=file]) { flex: 1 1 220px; }
+.start .file { display: flex; align-items: center; min-height: 44px; padding: 8px 18px; font-size: 17px; font-weight: 650; border: 2px solid var(--ink); border-radius: 6px; cursor: pointer; }
+.file:hover { background: var(--pale); } .file input { position: absolute; width: 1px; height: 1px; padding: 0; opacity: 0; }
+.file:focus-within { outline: 4px solid #1746d1; outline-offset: 2px; }
+.steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 24px 32px; margin-top: 18px; counter-reset: step; }
+.steps li { counter-increment: step; padding-top: 14px; border-top: 2px solid var(--ink); } .steps b { display: block; font-size: 20px; } .steps b::before { content: counter(step) '. '; }
+.examples { display: grid; gap: 14px; margin-top: 40px; } .examples p { max-width: 62ch; }
+.found { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px 16px; align-items: center; margin-bottom: 14px; scroll-margin-top: 16px; } .found p { grid-column: 1 / -1; max-width: 75ch; }
+.found h2 { scroll-margin-top: 20px; }
+.done { display: grid; gap: 12px; justify-items: start; padding: 18px; border: 2px solid var(--good); border-radius: 6px; }
 .source { overflow-wrap: anywhere; }
 main > .confirm { justify-self: start; }
-.clear { display: grid; gap: 14px; justify-items: start; max-width: 62ch; padding-block: 24px; }
 
 .score { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 32px 56px; padding-block: 56px; }
 .score h2 { font-size: clamp(30px, 3.6vw, 44px); margin-bottom: 14px; }

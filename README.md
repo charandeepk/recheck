@@ -6,7 +6,7 @@ Live at **[rechecker-ai.vercel.app](https://rechecker-ai.vercel.app/)**. It runs
 
 ## How a fix is made
 
-1. **Open.** `Outside` fetches the page from its address, or you paste its HTML.
+1. **Open.** `Outside` fetches the page from its address, or you paste its HTML or open a file.
 2. **Check.** `Checker` opens the copy in Chromium and tests it with axe-core for WCAG 2.2 A and AA. It also saves the outline a screen reader would get.
 3. **Suggest.** `Fixer` sends the model one problem and the source around it, up to five places at a time. The model answers with small find-and-replace edits, so the rest of your code stays as you wrote it.
 4. **Judge.** The changed page is checked again, and `Judge` compares the two. It refuses a fix if the problem is still there, a new problem appeared, text became the same color as its background, or any text, control or image went missing. No AI is involved in this step.

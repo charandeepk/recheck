@@ -5,7 +5,7 @@ const percent = (part: number) => Math.round((part / score.problems) * 100);
 
 const rows = [
   { label: 'Fixed on the first try', value: score.firstTry },
-  { label: 'Fixed after the reasons went back to the AI', value: score.fixedInTheEnd },
+  { label: 'Fixed within three tries', value: score.fixedInTheEnd },
   { label: 'Fixed with words that make sense', value: score.makesSense },
 ];
 

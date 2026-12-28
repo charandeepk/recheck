@@ -2,52 +2,80 @@ import { useEffect, useReducer, useRef, useState } from 'react';
 import { checkPage, openSite, suggestFix } from './api';
 import busTimes from './data/bus-times.json';
 import concert from './data/concert.json';
-import { OwnPage } from './OwnPage';
+import { PageForm } from './PageForm';
 import { Preview } from './Preview';
 import { Problem } from './Problem';
-import { openLive, openRecording, reduce } from './review';
+import { openLive, openRecording, reduce, type Review } from './review';
 import { Score } from './Score';
 import type { Recording } from './types';
 
-const recordings: Record<string, { label: string; run: Recording }> = {
-  concert: { label: 'Concert page', run: concert as Recording },
-  buses: { label: 'Bus times', run: busTimes as Recording },
-};
+const recordings = [
+  { id: 'concert', label: 'Concert page', run: concert as Recording },
+  { id: 'buses', label: 'Bus times page', run: busTimes as Recording },
+];
+const none = { from: '', text: '' };
 const hasServer = import.meta.env.MODE !== 'preview';
 
 export function App() {
-  const [tab, setTab] = useState('concert');
-  const [review, act] = useReducer(reduce, recordings.concert!.run, openRecording);
+  const [shown, setShown] = useState(''); // the example on screen, if any
+  const [review, act] = useReducer(reduce, null);
   const [busy, setBusy] = useState('');
-  const [error, setError] = useState('');
+  const [error, setError] = useState(none);
   const request = useRef<AbortController>(null);
+  const top = useRef<HTMLHeadingElement>(null);
+  const results = useRef<HTMLHeadingElement>(null);
   const detail = useRef<HTMLHeadingElement>(null);
+  const opening = busy === 'visit' || busy === 'check';
 
+  // The free server sleeps when nobody uses it, so wake it while the visitor is still typing.
+  useEffect(() => { if (hasServer) fetch('/api/status').catch(() => {}); }, []);
   useEffect(() => () => request.current?.abort(), []);
+
+  const page = review?.original;
+  useEffect(() => {
+    if (page === undefined) return;
+    results.current?.focus({ preventScroll: true });
+    results.current?.scrollIntoView();
+  }, [page]);
 
   async function run(what: string, work: (signal: AbortSignal) => Promise<void>) {
     request.current?.abort();
     const mine = request.current = new AbortController();
     setBusy(what);
-    setError('');
+    setError(none);
     try { await work(mine.signal); }
-    catch (e) { if (!mine.signal.aborted) setError((e as Error).message); }
+    catch (e) { if (!mine.signal.aborted) setError({ from: what, text: (e as Error).message }); }
     finally { if (request.current === mine) setBusy(''); }
   }
 
-  function open(id: string) {
-    request.current?.abort();
-    setBusy('');
-    setError('');
-    setTab(id);
-    act({ type: 'open', review: recordings[id] ? openRecording(recordings[id].run) : null });
+  function show(next: Review | null, example = '') {
+    setShown(example);
+    act({ type: 'open', review: next });
   }
 
-  const check = (html: string) => run('check', async signal => act({ type: 'open', review: openLive(html, await checkPage(html, signal)) }));
+  function leave() {
+    request.current?.abort();
+    setBusy('');
+    setError(none);
+  }
+
+  function openExample(id: string) {
+    leave();
+    show(openRecording(recordings.find(r => r.id === id)!.run), id);
+  }
+
+  function home() {
+    leave();
+    show(null);
+    scrollTo(0, 0);
+    top.current?.focus({ preventScroll: true });
+  }
+
+  const check = (html: string) => run('check', async signal => show(openLive(html, await checkPage(html, signal))));
 
   const visit = (typed: string) => run('visit', async signal => {
     const { address, html, report } = await openSite(typed, signal);
-    act({ type: 'open', review: openLive(html, report, address) });
+    show(openLive(html, report, address));
   });
 
   const suggest = (rule: string, note?: string) => run(rule, async signal => {
@@ -61,42 +89,60 @@ export function App() {
     detail.current?.focus({ preventScroll: true });
   }
 
-  const recording = recordings[tab]?.run;
+  const count = review?.issues.length ?? 0;
+  const example = recordings.find(r => r.id === shown)?.run;
   return (
     <>
       <header className="band">
         <p className="name">Recheck</p>
-        <h1>The AI fixes the page. A&nbsp;browser checks its work.</h1>
-        <p>Recheck finds what blocks disabled people on a web page, suggests a fix, then tests the page again. A fix that fails goes back to the AI. Nothing changes until you approve it.</p>
+        <div className="pitch">
+          <h1 ref={top} tabIndex={-1}>Find what makes a web page hard to use, and fix it.</h1>
+          <p>Recheck looks for things that shut people out, such as faint text and buttons with no name. AI suggests a fix for each one, and you decide.</p>
+        </div>
+        <PageForm available={hasServer} busy={opening ? busy : ''} error={error.from === 'visit' || error.from === 'check' ? error.text : ''} onVisit={visit} onCheck={check} />
       </header>
 
       <main>
-        <div className="tabs" role="group" aria-label="Page to review">
-          {Object.entries(recordings).map(([id, { label }]) => <button key={id} aria-pressed={tab === id} onClick={() => open(id)}>{label}</button>)}
-          <button aria-pressed={tab === 'own'} onClick={() => open('own')}>Any website</button>
-        </div>
-        {recording && <p className="source">A made-up page with a recorded run, made by {recording.model} on {formatDate(recording.date)}.</p>}
+        {!review && (
+          <>
+            <section aria-labelledby="steps">
+              <h2 id="steps">How it works</h2>
+              <ol className="steps">
+                <li><b>Give it a page</b>Type an address above, or paste your code.</li>
+                <li><b>See the problems</b>Each one says, in plain words, who it affects.</li>
+                <li><b>Approve the fixes</b>AI suggests a change and a browser tests it. You approve it or skip it.</li>
+                <li><b>Take the fixed code</b>Copy or download it, then put it on your website.</li>
+              </ol>
+            </section>
+            <section className="examples" aria-labelledby="examples">
+              <h2 id="examples">Just looking? Try an example</h2>
+              <p>These are made-up pages with problems planted in them. The AI’s answers were saved earlier, so they open at once.</p>
+              <div className="actions">{recordings.map(({ id, label }) => <button key={id} onClick={() => openExample(id)}>{label}</button>)}</div>
+            </section>
+          </>
+        )}
 
-        {!review && <OwnPage available={hasServer} busy={busy} error={error} onVisit={visit} onCheck={check} />}
-        {review?.address && <p className="source">A copy of <a href={review.address}>{review.address}</a>. Nothing here changes the real site.</p>}
+        {review && (
+          <div className="found">
+            <h2 ref={results} tabIndex={-1}>{count === 0 ? 'No problems found' : `${count} ${count === 1 ? 'problem' : 'problems'} found`}</h2>
+            <button onClick={home}>Check another page</button>
+            {count > 0 && <p>Pick a problem, look at the fix, then approve it or skip it. When you’ve been through them all, you can take the fixed code.</p>}
+            {count === 0 && <p>The automatic check passed. It can’t find everything, so also try the page with a keyboard and a screen reader.</p>}
+            {review.address && <p className="source">This is a copy of <a href={review.address}>{review.address}</a>. Nothing here changes the real website.</p>}
+            {example && <p className="source">This is an example: a made-up page, with fixes saved from {example.model} on {formatDate(example.date)}.</p>}
+          </div>
+        )}
         {review?.live && review.report.facts.scripts > 0 && review.report.facts.text.trim().length < 200 && (
           <p className="confirm">This page has almost no text until its scripts run, and Recheck doesn’t run scripts. Most of it wasn’t checked.</p>
         )}
         {review?.live && !review.address && review.report.facts.outsideStyles > 0 && (
           <p className="confirm">This page keeps styles in other files, which don’t load with pasted code. Problems with faint text may be missed or wrong.</p>
         )}
-        {review && review.issues.length === 0 && (
-          <div className="clear">
-            <h2>No problems found</h2>
-            <p>The automatic check passed. It can’t find everything, so also try the page with a keyboard and a screen reader.</p>
-            <button onClick={() => open('own')}>Check another site</button>
-          </div>
-        )}
-        {review && review.issues.length > 0 && (
+        {review && count > 0 && (
           <div className="review">
             <Preview key={review.original} review={review} />
-            <Problem review={review} heading={detail} busy={busy} error={error} onSelect={rule => { setError(''); act({ type: 'select', rule }); }}
-              onSuggest={suggest} onDecide={decide} onRestart={() => open(tab)} />
+            <Problem review={review} heading={detail} busy={busy} error={error.from === review.selected ? error.text : ''} onSelect={rule => { setError(none); act({ type: 'select', rule }); }}
+              onSuggest={suggest} onDecide={decide} />
           </div>
         )}
       </main>
