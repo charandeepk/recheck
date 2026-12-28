@@ -2,6 +2,8 @@
 
 Recheck finds what blocks disabled people on a web page, asks an AI for a fix, and tests the page again in a real browser. A fix that fails goes back to the AI with the reasons. Nothing changes until a person approves it.
 
+Live at **[rechecker-ai.vercel.app](https://rechecker-ai.vercel.app/)**. It runs on free hosting, so the first check after a quiet spell can take a minute longer.
+
 ## How a fix is made
 
 1. **Open.** `Outside` fetches the page from its address, or you paste its HTML.
