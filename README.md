@@ -4,6 +4,8 @@ Recheck finds what blocks disabled people on a web page, asks an AI for a fix, a
 
 Live at **[rechecker-ai.vercel.app](https://rechecker-ai.vercel.app/)**. It runs on free hosting, so the first check after a quiet spell can take a minute longer.
 
+[![A concert page with a tested fix for text that is too faint to read, beside the list of five problems found](docs/review.png)](https://rechecker-ai.vercel.app/)
+
 ## How a fix is made
 
 1. **Open.** `Outside` fetches the page from its address, or you paste its HTML or open a file.
