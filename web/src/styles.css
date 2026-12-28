@@ -79,6 +79,11 @@ textarea { font: 15px/1.5 'Atkinson Hyperlegible Mono Variable', Consolas, monos
 .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 24px 32px; margin-top: 18px; counter-reset: step; }
 .steps li { counter-increment: step; padding-top: 14px; border-top: 2px solid var(--ink); } .steps b { display: block; font-size: 20px; } .steps b::before { content: counter(step) '. '; }
 .examples { display: grid; gap: 14px; margin-top: 40px; } .examples p { max-width: 62ch; }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 16px; max-width: 860px; }
+.cards button, .cards button:hover:not(:disabled) { display: grid; gap: 2px; position: relative; padding: 20px 64px 20px 22px; text-align: left; font-weight: 500; background: var(--yellow); }
+.cards button:hover:not(:disabled) { background: #ffb700; }
+.cards b { font-size: 25px; line-height: 1.2; font-weight: 750; }
+.cards button::after { content: '→' / ''; position: absolute; right: 22px; top: 50%; translate: 0 -50%; font-size: 32px; }
 .found { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px 16px; align-items: center; margin-bottom: 14px; scroll-margin-top: 16px; } .found p { grid-column: 1 / -1; max-width: 75ch; }
 .found h2 { scroll-margin-top: 20px; }
 .done { display: grid; gap: 12px; justify-items: start; padding: 18px; border: 2px solid var(--good); border-radius: 6px; }

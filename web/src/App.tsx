@@ -117,7 +117,11 @@ export function App() {
             <section className="examples" aria-labelledby="examples">
               <h2 id="examples">Just looking? Try an example</h2>
               <p>These are made-up pages with problems planted in them. The AI’s answers were saved earlier, so they open at once.</p>
-              <div className="actions">{recordings.map(({ id, label }) => <button key={id} onClick={() => openExample(id)}>{label}</button>)}</div>
+              <div className="cards">
+                {recordings.map(({ id, label, run }) => (
+                  <button key={id} onClick={() => openExample(id)}><b>{label}</b><span>See its {run.report.issues.length} problems and fixes</span></button>
+                ))}
+              </div>
             </section>
           </>
         )}
